@@ -46,20 +46,10 @@
       background-attachment: fixed;
     }
 
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #130B2E;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #3B288C;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #A78BFA;
-    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #130B2E; }
+    ::-webkit-scrollbar-thumb { background: #3B288C; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A78BFA; }
 
     .glass-nav {
       background: rgba(19, 11, 46, 0.92);
@@ -81,9 +71,7 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(1.2); }
     }
-    .live-dot {
-      animation: pulse-dot 1.5s infinite ease-in-out;
-    }
+    .live-dot { animation: pulse-dot 1.5s infinite ease-in-out; }
 
     video::cue {
       background-color: rgba(19, 11, 46, 0.92);
@@ -100,11 +88,11 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-echo-gold selection:text-echo-bg">
 
   <!-- ========================================================================= -->
-  <!-- DATELE INCORPORATE DIRECT IN CODUL SURSA (window.__ECHOVOX_EMBEDDED_DATA__) -->
+  <!-- DATELE INCORPORATE IN CODUL SURSA (window.__ECHOVOX_EMBEDDED_DATA__)      -->
   <!-- ========================================================================= -->
   <script id="echovox-initial-state">
     window.__ECHOVOX_EMBEDDED_DATA__ = {
-  "version": 4,
+  "version": 5,
   "series": [
     {
       "id": "series-omnycity-alinnnnn",
@@ -116,20 +104,16 @@
           "epNumber": 1,
           "title": "Episodul 1",
           "url": "https://archive.org/details/omnycity-alinnnnn",
+          "servers": [
+            {
+              "name": "Archive.org",
+              "url": "https://archive.org/details/omnycity-alinnnnn"
+            }
+          ],
           "thumbnailUrl": "https://archive.org/download/omnycity-alinnnnn/omnycity-alinnnnn.thumbs/Omnycity%20alinnnnn_000001.jpg",
           "quality": "1080p",
           "addedAt": "Azi",
           "timestamp": 1733500000000
-        },
-        {
-          "id": "ep-1796583793899",
-          "epNumber": 2,
-          "title": "Episodul 2",
-          "url": "https://archive.org/details/2026-11-30-15-13-17",
-          "thumbnailUrl": "https://archive.org/download/2026-11-30-15-13-17/2026-11-30-15-13-17.thumbs/2026-11-30%2015-13-17_000001.jpg",
-          "quality": "1080p",
-          "addedAt": "Acum",
-          "timestamp": 1796583793899
         }
       ]
     }
@@ -138,7 +122,7 @@
     {
       "id": "user-founder-echovox",
       "username": "Echovox",
-      "password": "catalin91121",
+      "password": "echovox2026",
       "role": "FOUNDER",
       "isSupreme": true,
       "banned": false,
@@ -150,7 +134,7 @@
       "id": "msg-init-1",
       "author": "Echovox",
       "role": "FOUNDER",
-      "text": "Bun venit pe Echovox Studios! Vizionare plăcută la «Omnycity alinnnnn».",
+      "text": "Bun venit pe Echovox Studios! Vizionare plăcută.",
       "time": "20:00"
     }
   ]
@@ -161,11 +145,10 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ========================================================================= -->
-  <!-- NAVBAR CURAT (ANIME NEXUS / ANIMEKAI / ANIME NO LIMIT STYLE)              -->
+  <!-- NAVBAR                                                                    -->
   <!-- ========================================================================= -->
   <header class="sticky top-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Left: Logo + Navigation Links -->
       <div class="flex items-center gap-5 sm:gap-7">
         <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none cursor-pointer shrink-0">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-echo-gold flex items-center justify-center shadow-md shadow-echo-gold/20 group-hover:scale-105 transition-transform">
@@ -179,7 +162,6 @@
           <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">Echovox Studios</span>
         </button>
 
-        <!-- Navigation Tabs -->
         <nav class="hidden sm:flex items-center gap-1.5">
           <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-echo-card text-echo-gold border border-echo-border transition cursor-pointer">
             Acasă
@@ -190,55 +172,32 @@
         </nav>
       </div>
 
-      <!-- Center/Right: Search + Staff Actions + Auth -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <div class="relative hidden md:block w-48 lg:w-60">
           <svg class="w-3.5 h-3.5 text-echo-lavenderLight absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
           </svg>
-          <input
-            id="navbar-search-input"
-            type="text"
-            oninput="handleSearchInput(this.value)"
-            placeholder="Caută serie sau episod..."
-            class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-echo-surface border border-echo-border text-xs text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold transition"
-          />
+          <input id="navbar-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Caută serie sau episod..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-echo-surface border border-echo-border text-xs text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold transition" />
         </div>
 
-        <!-- + Adaugă Episod (FOUNDER, ADMIN, MODERATOR ONLY) -->
-        <button
-          id="nav-btn-add-ep"
-          type="button"
-          onclick="openAddEpisodeModal()"
-          class="hidden items-center gap-1 px-3 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs shadow transition cursor-pointer shrink-0"
-        >
+        <!-- + Adaugă Episod -->
+        <button id="nav-btn-add-ep" type="button" onclick="openAddEpisodeModal()" class="hidden items-center gap-1 px-3 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs shadow transition cursor-pointer shrink-0">
           <span>+ Adaugă Episod</span>
         </button>
 
-        <!-- 👑 Panou Fondator (FOUNDER & ADMIN ONLY) -->
-        <button
-          id="nav-btn-founder-panel"
-          type="button"
-          onclick="openFounderModal('users')"
-          class="hidden items-center gap-1 px-3 py-2 rounded-xl bg-echo-card hover:bg-echo-border text-white border border-echo-border font-extrabold text-xs transition cursor-pointer shrink-0"
-        >
+        <!-- GitHub Sync Status Button -->
+        <button id="nav-btn-github-sync" type="button" onclick="openFounderModal('github')" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-echo-surface hover:bg-echo-card text-white border border-echo-border font-extrabold text-xs transition cursor-pointer shrink-0">
+          <span id="github-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="github-status-text">⚡ Conectează GitHub</span>
+        </button>
+
+        <!-- 👑 Panou Fondator -->
+        <button id="nav-btn-founder-panel" type="button" onclick="openFounderModal('users')" class="hidden items-center gap-1 px-3 py-2 rounded-xl bg-echo-card hover:bg-echo-border text-white border border-echo-border font-extrabold text-xs transition cursor-pointer shrink-0">
           <span>👑 Panou Fondator</span>
         </button>
 
-        <!-- ⚡ Status GitHub Direct Save -->
-        <button
-          id="nav-btn-github-status"
-          type="button"
-          onclick="handleGitHubStatusClick()"
-          class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-xs font-extrabold text-echo-lavenderLight transition cursor-pointer shrink-0"
-          title="Status conectare scriere directă în codul sursă GitHub"
-        >
-          <span id="gh-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="gh-status-label">Conectează GitHub</span>
-        </button>
-
-        <!-- Auth / Profile Area -->
+        <!-- Auth Slot -->
         <div id="navbar-auth-slot" class="flex items-center"></div>
       </div>
     </div>
@@ -251,12 +210,7 @@
       <button type="button" onclick="navigateTo('series')" data-nav="series" class="nav-link-btn px-3 py-1.5 rounded-lg text-xs font-bold text-echo-lavenderLight bg-echo-surface cursor-pointer shrink-0">
         Serii Anime
       </button>
-      <input
-        type="text"
-        oninput="handleSearchInput(this.value)"
-        placeholder="Caută..."
-        class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-echo-surface border border-echo-border text-xs text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold"
-      />
+      <input type="text" oninput="handleSearchInput(this.value)" placeholder="Caută..." class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-echo-surface border border-echo-border text-xs text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold" />
     </div>
   </header>
 
@@ -265,13 +219,13 @@
   <!-- ========================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- VIEW 1: HOME PAGE ("ACASĂ") -->
+    <!-- VIEW 1: HOME PAGE -->
     <section id="view-home" class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-6 rounded-full bg-echo-gold"></span>
           <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Episoade Noi</h1>
-          <span id="home-episodes-count" class="px-2.5 py-0.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] font-bold text-echo-lavenderLight">1</span>
+          <span id="home-episodes-count" class="px-2.5 py-0.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] font-bold text-echo-lavenderLight">0</span>
         </div>
 
         <div class="flex items-center gap-2">
@@ -299,14 +253,14 @@
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-6 rounded-full bg-echo-lavender"></span>
           <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Serii Anime</h1>
-          <span id="series-count-badge" class="px-2.5 py-0.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] font-bold text-echo-lavenderLight">1</span>
+          <span id="series-count-badge" class="px-2.5 py-0.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] font-bold text-echo-lavenderLight">0</span>
         </div>
       </div>
 
       <div id="series-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- VIEW 3: PAGINA DE VIZIONARE EPISOD ("WATCH VIEW") -->
+    <!-- VIEW 3: PAGINA DE VIZIONARE EPISOD -->
     <section id="view-watch" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
@@ -315,23 +269,38 @@
           </button>
           <div>
             <div class="flex items-center gap-2">
-              <h1 id="watch-series-title" class="text-base sm:text-xl font-extrabold text-white">Omnycity alinnnnn</h1>
+              <h1 id="watch-series-title" class="text-base sm:text-xl font-extrabold text-white">Titlu Serie</h1>
               <span id="watch-quality-badge" class="px-2 py-0.5 rounded-md bg-echo-gold text-echo-bg text-[10px] font-extrabold">1080p</span>
             </div>
             <p id="watch-episode-subtitle" class="text-xs font-bold text-echo-lavenderLight">Episodul 1</p>
           </div>
         </div>
 
-        <a id="watch-external-source-link" href="https://archive.org/details/omnycity-alinnnnn" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-[11px] font-bold text-echo-lavenderLight hover:text-white transition">
+        <a id="watch-external-source-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-[11px] font-bold text-echo-lavenderLight hover:text-white transition">
           Deschide sursa ↗
         </a>
       </div>
 
       <div id="watch-columns-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column (8 cols) -->
         <div id="watch-player-column" class="lg:col-span-8 space-y-4">
           <div class="rounded-2xl overflow-hidden bg-echo-surface border border-echo-border shadow-2xl">
+            <!-- 16:9 Viewport -->
             <div id="player-viewport" class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden"></div>
 
+            <!-- Multi-Server Selector Bar (Afișează STRICT serverele adăugate pentru acest episod!) -->
+            <div id="watch-servers-bar" class="px-3.5 sm:px-4 py-3 bg-echo-bg/90 border-t border-echo-border flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-echo-lavenderLight flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-echo-gold"></span>
+                  Alege Server:
+                </span>
+                <div id="watch-server-buttons" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+              <span id="watch-source-type-label" class="text-[11px] font-bold text-echo-gold">Stream HD</span>
+            </div>
+
+            <!-- Controls Bar -->
             <div class="p-3.5 sm:p-4 bg-echo-surface border-t border-echo-border flex flex-wrap items-center justify-between gap-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <button id="btn-prev-ep" type="button" onclick="playRelativeEpisode(-1)" class="px-3 py-1.5 rounded-xl bg-echo-card hover:bg-echo-border disabled:opacity-40 disabled:cursor-not-allowed border border-echo-border text-xs font-extrabold text-white transition cursor-pointer">
@@ -374,15 +343,13 @@
               <span id="watch-ep-list-title" class="text-xs font-extrabold uppercase tracking-wider text-echo-lavenderLight">
                 Episoadele Seriei
               </span>
-              <span id="watch-source-type-label" class="text-[11px] font-bold text-echo-lavenderLight/70">
-                Internet Archive HD
-              </span>
+              <span class="text-[11px] font-bold text-echo-lavenderLight/70">Selectează episodul</span>
             </div>
             <div id="watch-episode-buttons" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
 
-        <!-- Right Column: Live Chat #anime-watch -->
+        <!-- Right Column (4 cols): Live Chat -->
         <aside id="watch-chat-column" class="lg:col-span-4 rounded-2xl bg-echo-surface border border-echo-border overflow-hidden flex flex-col lg:sticky lg:top-20">
           <div class="px-4 py-3 bg-echo-card border-b border-echo-border flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -393,7 +360,6 @@
           </div>
 
           <div id="chat-feed" class="h-80 lg:h-[390px] overflow-y-auto p-3.5 space-y-2.5 bg-echo-bg/40"></div>
-
           <div id="chat-input-area" class="p-3 bg-echo-surface border-t border-echo-border"></div>
         </aside>
       </div>
@@ -402,9 +368,9 @@
   </main>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 1: CONECTARE / ÎNREGISTRARE                                        -->
+  <!-- MODAL 1: CONECTARE / ÎNREGISTRARE                                         -->
   <!-- ========================================================================= -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div id="auth-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
     <div class="bg-echo-surface w-full max-w-md rounded-2xl border border-echo-border shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 bg-echo-card border-b border-echo-border flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white">Cont Echovox Studios</h3>
@@ -429,9 +395,6 @@
           <div class="space-y-1">
             <label class="block text-xs font-bold text-echo-lavenderLight">Parolă</label>
             <input id="login-pass-input" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
-          </div>
-          <div class="p-2.5 rounded-xl bg-echo-bg/90 border border-echo-border text-[11px] text-echo-lavenderLight">
-            👑 Cont Fondator pre-creat: <strong class="text-echo-gold">Echovox</strong> / Parolă: <strong class="text-echo-gold">echovox2026</strong>
           </div>
           <p id="login-error" class="hidden text-xs font-bold text-red-400">Nume utilizator sau parolă incorectă.</p>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs transition cursor-pointer">
@@ -461,10 +424,10 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 2: + ADAUGĂ EPISOD (SCRIE DIRECT ÎN CODUL SURSĂ GITHUB)             -->
+  <!-- MODAL 2: + ADAUGĂ EPISOD (DETECȚIE AUTOMATĂ CLOUD & SERVERE MULTIPLE)     -->
   <!-- ========================================================================= -->
   <div id="add-episode-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-echo-surface w-full max-w-xl rounded-2xl border border-echo-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="bg-echo-surface w-full max-w-2xl rounded-2xl border border-echo-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-3.5 bg-echo-card border-b border-echo-border flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white">+ Adaugă Episod Anime</h3>
         <button type="button" onclick="closeAddEpisodeModal()" class="text-echo-lavenderLight hover:text-white text-sm font-bold cursor-pointer">✕</button>
@@ -472,14 +435,15 @@
 
       <div class="grid grid-cols-2 gap-1.5 p-2 bg-echo-bg border-b border-echo-border">
         <button id="add-mode-single" type="button" onclick="setAddEpisodeMode('single')" class="py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer">
-          Episod Individual
+          Episod Individual (1 sau mai multe link-uri)
         </button>
         <button id="add-mode-bulk" type="button" onclick="setAddEpisodeMode('bulk')" class="py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer">
-          Adăugare Rapidă (Mai multe)
+          Adăugare Rapidă (Mai multe episoade)
         </button>
       </div>
 
       <form onsubmit="submitAddEpisode(event)" class="p-5 overflow-y-auto space-y-4">
+        <!-- Series Selection or Creation -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
             <label class="block text-xs font-bold text-echo-lavenderLight">Destinație Serie *</label>
@@ -502,10 +466,11 @@
 
         <div id="add-new-series-poster-box" class="hidden space-y-1">
           <label class="block text-xs font-bold text-echo-lavenderLight">Link Imagine Poster / Copertă (opțional)</label>
-          <input id="add-new-series-poster" type="url" placeholder="https://... (lasă gol pentru cadru automat)" class="w-full px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
+          <input id="add-new-series-poster" type="url" placeholder="https://... (lasă gol pentru extragere automată din video)" class="w-full px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
         </div>
 
-        <div id="single-ep-fields" class="space-y-3">
+        <!-- Single Episode Fields -->
+        <div id="single-ep-fields" class="space-y-3.5">
           <div class="grid grid-cols-3 gap-3">
             <div class="space-y-1">
               <label class="block text-xs font-bold text-echo-lavenderLight">Nr. Episod *</label>
@@ -524,17 +489,31 @@
             </div>
           </div>
 
-          <div class="space-y-1">
-            <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold text-echo-lavenderLight">Link Streaming (Archive.org, Odysee, Google Drive, Dropbox, YouTube, .mp4) *</label>
-              <span id="add-url-detected" class="text-[11px] font-bold text-echo-gold"></span>
+          <!-- Multi-Server List Container -->
+          <div class="p-3.5 rounded-xl bg-echo-bg border border-echo-border space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-white">Link-uri Streaming pentru acest Episod</span>
+                <p class="text-[11px] text-echo-lavenderLight/80">Lipește 1 link sau mai multe (Pixeldrain, OK.ru, Moly, Archive, Odysee, VK etc.). Pe site apar strict cele adăugate.</p>
+              </div>
+              <button type="button" onclick="addServerRowInput()" class="px-3 py-1.5 rounded-xl bg-echo-card hover:bg-echo-border border border-echo-gold/50 text-xs font-extrabold text-echo-gold transition cursor-pointer">
+                + Adaugă încă un link
+              </button>
             </div>
-            <input id="add-ep-url" type="url" oninput="handleEpisodeUrlInput(this.value)" placeholder="https://archive.org/details/..." class="w-full px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
+
+            <div id="add-servers-list" class="space-y-2.5"></div>
+
+            <!-- Live Visitor Buttons Preview -->
+            <div id="visitor-servers-preview-box" class="hidden pt-2 border-t border-echo-border/60 flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-echo-lavenderLight">Vizitatorii vor vedea pe site:</span>
+              <div id="visitor-servers-preview-chips" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
           </div>
 
+          <!-- Thumbnail Preview Box -->
           <div class="p-3 rounded-xl bg-echo-bg border border-echo-border space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-white">Previzualizare Cadru / Thumbnail Automat</span>
+              <span class="text-xs font-extrabold text-white">Previzualizare Cadru / Thumbnail</span>
               <span id="add-thumb-status" class="text-[11px] font-bold text-echo-lavenderLight">Se extrage automat din link</span>
             </div>
 
@@ -547,7 +526,7 @@
               <div class="sm:col-span-7 space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <label for="local-frame-video-input" class="px-3 py-1.5 rounded-xl bg-echo-card hover:bg-echo-border border border-echo-border text-[11px] font-extrabold text-echo-gold transition cursor-pointer inline-flex items-center gap-1.5">
-                    <span>📸 Extrage cadru din fișier video de pe PC</span>
+                    <span>📸 Extrage cadru din video de pe PC</span>
                   </label>
                   <input id="local-frame-video-input" type="file" accept="video/*" class="hidden" onchange="handleLocalVideoFrameSelect(event)" />
                 </div>
@@ -560,23 +539,24 @@
                   <input id="local-frame-slider" type="range" min="0" max="100" value="5" step="1" oninput="scrubLocalVideoFrame(this.value)" class="w-full accent-yellow-400 cursor-pointer" />
                 </div>
 
-                <div>
-                  <input id="add-ep-custom-thumb" type="text" oninput="applyManualThumbnail(this.value)" placeholder="Sau lipește link manual de poză (opțional)..." class="w-full px-2.5 py-1.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold" />
-                </div>
+                <input id="add-ep-custom-thumb" type="text" oninput="applyManualThumbnail(this.value)" placeholder="Sau lipește link manual de poză (opțional)..." class="w-full px-2.5 py-1.5 rounded-lg bg-echo-surface border border-echo-border text-[11px] text-white placeholder-echo-lavenderLight/50 focus:outline-none focus:border-echo-gold" />
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Bulk Episodes Fields -->
         <div id="bulk-ep-fields" class="hidden space-y-2">
           <div class="flex items-center justify-between">
-            <label class="block text-xs font-bold text-echo-lavenderLight">Câte un link pe linie (se numerotează automat în ordine) *</label>
+            <label class="block text-xs font-bold text-echo-lavenderLight">Câte un link pe linie (se numerotează automat în ordine și își identifică singur platforma) *</label>
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] text-echo-lavenderLight">Start EP:</span>
               <input id="bulk-start-ep" type="number" min="1" value="2" class="w-14 px-2 py-1 rounded-lg bg-echo-bg border border-echo-border text-xs font-bold text-white" />
             </div>
           </div>
-          <textarea id="bulk-urls-textarea" rows="5" placeholder="https://archive.org/details/episod-2&#10;https://archive.org/details/episod-3&#10;https://odysee.com/..." class="w-full px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold"></textarea>
+          <textarea id="bulk-urls-textarea" rows="5" placeholder="https://pixeldrain.com/u/abcd1234
+https://ok.ru/video/123456789
+https://archive.org/details/episod-4" class="w-full px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -592,9 +572,9 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 3: 👑 PANOU FONDATOR & ADMIN (GRADE, BAN, SERII, GITHUB DIRECT)     -->
+  <!-- MODAL 3: 👑 PANOU FONDATOR & GITHUB DIRECT SYNC                           -->
   <!-- ========================================================================= -->
-  <div id="founder-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div id="founder-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
     <div class="bg-echo-surface w-full max-w-2xl rounded-2xl border border-echo-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-3.5 bg-echo-card border-b border-echo-border flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white">👑 Panou Fondator &amp; Administrare — Echovox Studios</h3>
@@ -606,7 +586,7 @@
           Grade &amp; Ban Chat
         </button>
         <button id="founder-tab-content" type="button" onclick="setFounderTab('content')" class="py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer">
-          Serii &amp; Episoade
+          Serii &amp; Servere
         </button>
         <button id="founder-tab-github" type="button" onclick="setFounderTab('github')" class="py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer">
           ⚡ Salvare Directă GitHub
@@ -625,53 +605,48 @@
               </button>
             </form>
           </div>
-
           <div id="founder-users-container" class="space-y-2"></div>
         </div>
 
-        <!-- Tab 2: Manage Series & Episodes -->
+        <!-- Tab 2: Manage Series, Episodes & Add Extra Servers -->
         <div id="founder-panel-content" class="hidden space-y-3">
           <div id="founder-series-container" class="space-y-3"></div>
         </div>
 
-        <!-- Tab 3: Direct GitHub Source Code Writer (ZERO DOWNLOAD!) -->
-        <div id="founder-panel-github" class="hidden space-y-3">
-          <div id="gh-connected-banner" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/40 space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="gh-active-repo-label" class="text-xs font-extrabold text-emerald-300">🟢 Conectat la GitHub — Scriere Directă Activă!</span>
-              <button type="button" onclick="disconnectGitHubSync()" class="text-[11px] font-bold text-red-300 hover:underline cursor-pointer">
-                Deconectează Token
-              </button>
+        <!-- Tab 3: Direct Write to GitHub Source Code -->
+        <div id="founder-panel-github" class="hidden space-y-3.5">
+          <div class="p-4 rounded-xl bg-echo-bg border border-echo-border space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-extrabold text-echo-gold">⚡ Scriere Directă în Codul Sursă GitHub (Fără Download)</p>
+              <span id="gh-panel-badge" class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-extrabold">Neconectat</span>
             </div>
-            <p class="text-xs text-echo-lavenderLight leading-relaxed">
-              De fiecare dată când apeși <strong>Publică Episodul</strong>, modifici un grad sau ștergi un episod, site-ul actualizează <strong>automat și direct fișierul <code>index.html</code> din repository-ul tău GitHub</strong>, fără să descarce nimic!
-            </p>
-          </div>
 
-          <div id="gh-setup-box" class="p-4 rounded-xl bg-echo-bg border border-echo-border space-y-3">
-            <p class="text-xs text-echo-gold font-extrabold">
-              ⚡ Conectează Repository-ul tău GitHub (Scrie direct în codul sursă, fără download)
-            </p>
-            <p class="text-xs text-echo-lavenderLight leading-relaxed">
-              Completează o singură dată Token-ul tău GitHub (generat din <strong>GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → bifează <code>repo</code></strong>):
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-echo-lavenderLight">Utilizator GitHub</label>
-                <input id="gh-owner-input" type="text" value="budelecancatalin04-max" class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs font-bold text-white focus:outline-none focus:border-echo-gold" />
+            <form onsubmit="saveGithubDirectConfig(event)" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-echo-lavenderLight">Utilizator GitHub</label>
+                  <input id="gh-owner-input" type="text" required value="budelecancatalin04-max" class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-echo-lavenderLight">Nume Repository</label>
+                  <input id="gh-repo-input" type="text" required value="Echovoxcatalin" class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
+                </div>
               </div>
+
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-echo-lavenderLight">Nume Repository</label>
-                <input id="gh-repo-input" type="text" value="Echovoxcatalin" class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs font-bold text-white focus:outline-none focus:border-echo-gold" />
+                <label class="block text-[11px] font-bold text-echo-lavenderLight">GitHub Personal Access Token (cu bifă pe repo)</label>
+                <input id="gh-token-input" type="password" required placeholder="ghp_..." class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
               </div>
-            </div>
-            <div class="space-y-1">
-              <label class="block text-[11px] font-bold text-echo-lavenderLight">GitHub Personal Access Token (ghp_...)</label>
-              <input id="gh-token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-echo-surface border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
-            </div>
-            <button type="button" onclick="connectGitHubSourceSync()" class="px-5 py-2.5 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs shadow transition cursor-pointer">
-              ⚡ Activează Scrierea Directă în Codul Sursă GitHub
-            </button>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs transition cursor-pointer">
+                  ⚡ Activează Scrierea Directă pe GitHub
+                </button>
+                <button type="button" onclick="syncNowToGithub(true)" class="px-3.5 py-2 rounded-xl bg-echo-card hover:bg-echo-border border border-echo-border text-xs font-bold text-white transition cursor-pointer">
+                  🔄 Sincronizează Acum
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -679,132 +654,40 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MOTOR DE SCRIERE DIRECTĂ ÎN CODUL SURSĂ GITHUB (ZERO DOWNLOAD)            -->
+  <!-- MODAL 4: ADAUGĂ SERVER SUPLIMENTAR LA UN EPISOD EXISTENT                  -->
+  <!-- ========================================================================= -->
+  <div id="add-extra-server-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-echo-surface w-full max-w-md rounded-2xl border border-echo-border shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-echo-card border-b border-echo-border flex items-center justify-between">
+        <h3 id="extra-server-modal-title" class="text-sm font-extrabold text-white">+ Adaugă Server Video</h3>
+        <button type="button" onclick="closeExtraServerModal()" class="text-echo-lavenderLight hover:text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitExtraServer(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="extra-server-series-id" />
+        <input type="hidden" id="extra-server-ep-id" />
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-echo-lavenderLight">Link Video Cloud (Pixeldrain, OK.ru, Moly, Archive, Odysee, VK etc.) *</label>
+          <input id="extra-server-url" type="url" required oninput="autoFillExtraServerName(this.value)" placeholder="https://pixeldrain.com/u/..." class="w-full px-3.5 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
+        </div>
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-echo-lavenderLight">Nume afișat pe butonul serverului *</label>
+          <input id="extra-server-name" type="text" required placeholder="Se completează automat din link" class="w-full px-3.5 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs font-bold text-echo-gold focus:outline-none focus:border-echo-gold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeExtraServerModal()" class="px-4 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs font-bold text-echo-lavenderLight cursor-pointer">Anulează</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs cursor-pointer">Salvează Serverul</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT LOGIC                                                          -->
   <!-- ========================================================================= -->
   <script>
-    (function() {
-      const LS_GH_SYNC_KEY = 'echovox_github_direct_writer_v1';
-
-      function getConfig() {
-        try {
-          const raw = localStorage.getItem(LS_GH_SYNC_KEY);
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function utf8ToBase64(str) {
-        const bytes = new TextEncoder().encode(str);
-        let binary = '';
-        for (let i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
-        return btoa(binary);
-      }
-
-      function base64ToUtf8(b64) {
-        const cleanB64 = String(b64 || '').replace(/\s+/g, '');
-        const binary = atob(cleanB64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        return new TextDecoder().decode(bytes);
-      }
-
-      window.GitHubSourceSync = {
-        getConfig,
-        isConnected: () => {
-          const c = getConfig();
-          return Boolean(c && c.owner && c.repo && c.token);
-        },
-        saveConfig: (owner, repo, token) => {
-          const cfg = { owner: owner.trim(), repo: repo.trim(), path: 'index.html', token: token.trim() };
-          localStorage.setItem(LS_GH_SYNC_KEY, JSON.stringify(cfg));
-          return cfg;
-        },
-        clearConfig: () => {
-          localStorage.removeItem(LS_GH_SYNC_KEY);
-        },
-        commitStateToGitHub: async (currentState) => {
-          const c = getConfig();
-          if (!c || !c.owner || !c.repo || !c.token) return { ok: false, reason: 'not_configured' };
-
-          const payload = {
-            version: 4,
-            series: currentState.series || [],
-            users: currentState.users || [],
-            chat: (currentState.chat || []).slice(-30)
-          };
-
-          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path || 'index.html'}`;
-
-          try {
-            // 1. Citește fișierul index.html curat direct de pe GitHub
-            const getRes = await fetch(apiUrl, {
-              headers: {
-                'Authorization': `Bearer ${c.token}`,
-                'Accept': 'application/vnd.github+json'
-              }
-            });
-
-            if (!getRes.ok) {
-              return { ok: false, reason: `HTTP ${getRes.status}` };
-            }
-
-            const fileData = await getRes.json();
-            const sha = fileData.sha;
-            let rawHtml = base64ToUtf8(fileData.content);
-
-            // 2. Înlocuiește strict blocul window.__ECHOVOX_EMBEDDED_DATA__ din codul sursă curat
-            const replacementBlock =
-              '<script id="echovox-initial-state">\n    window.__ECHOVOX_EMBEDDED_DATA__ = ' +
-              JSON.stringify(payload, null, 2) +
-              ';\n  <\/script>';
-
-            const stateRegex = /<script id="echovox-initial-state">[\s\S]*?<\/script>/i;
-            if (!stateRegex.test(rawHtml)) {
-              return { ok: false, reason: 'missing_state_tag' };
-            }
-
-            const updatedHtml = rawHtml.replace(stateRegex, replacementBlock);
-
-            // 3. Scrie codul sursă actualizat înapoi pe GitHub (Commit automat)
-            const putRes = await fetch(apiUrl, {
-              method: 'PUT',
-              headers: {
-                'Authorization': `Bearer ${c.token}`,
-                'Accept': 'application/vnd.github+json',
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                message: 'Actualizare automată Echovox Studios',
-                content: utf8ToBase64(updatedHtml),
-                sha
-              })
-            });
-
-            if (!putRes.ok) {
-              return { ok: false, reason: `PUT ${putRes.status}` };
-            }
-
-            return { ok: true };
-          } catch (err) {
-            console.error('GitHubSourceSync error:', err);
-            return { ok: false, reason: 'network_error' };
-          }
-        }
-      };
-    })();
-  </script>
-
-  <!-- ========================================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                              -->
-  <!-- ========================================================================= -->
-  <script>
-    const LS_DATA_KEY = 'echovox_studios_gh_v5_data';
-    const LS_AUTH_KEY = 'echovox_studios_gh_v5_session';
+    const LS_DATA_KEY = 'echovox_studios_multiserver_v6_data';
+    const LS_AUTH_KEY = 'echovox_studios_multiserver_v6_session';
+    const LS_GH_KEY = 'echovox_studios_github_cfg_v5';
 
     const ROLE = {
       FOUNDER: 'FOUNDER',
@@ -816,8 +699,9 @@
     let state = null;
     let loggedUserId = null;
     let activeView = 'home';
-    let watchSeriesId = 'series-omnycity-alinnnnn';
-    let watchEpisodeId = 'ep-omnycity-1';
+    let watchSeriesId = null;
+    let watchEpisodeId = null;
+    let watchServerIndex = 0;
     let searchTerm = '';
     let archiveUseEmbed = false;
     let cinemaMode = false;
@@ -829,8 +713,32 @@
     let thumbResolveToken = 0;
 
     // -------------------------------------------------------------------------
-    // 1. STATE INITIALIZATION & SUPREME FOUNDER PROTECTION
+    // 1. STRICT SERVER SANITIZATION (ONLY ACTUALLY PROVIDED LINKS EXIST!)
     // -------------------------------------------------------------------------
+    function isValidStreamUrl(url) {
+      const trimmed = (url || '').trim();
+      return /^https?:\/\/[^\s]+/i.test(trimmed);
+    }
+
+    function normalizeEpisodeServers(ep) {
+      if (!Array.isArray(ep.servers) || ep.servers.length === 0) {
+        const primaryUrl = (ep.url || '').trim();
+        ep.servers = isValidStreamUrl(primaryUrl)
+          ? [{ name: detectPlatformName(primaryUrl), url: primaryUrl }]
+          : [];
+      } else {
+        ep.servers = ep.servers
+          .filter(s => s && isValidStreamUrl(s.url))
+          .map(s => ({
+            name: (s.name && s.name.trim()) ? s.name.trim() : detectPlatformName(s.url),
+            url: s.url.trim()
+          }));
+      }
+      if (ep.servers.length > 0) {
+        ep.url = ep.servers[0].url;
+      }
+    }
+
     function enforceFounderLock(dataObj) {
       if (!Array.isArray(dataObj.users)) dataObj.users = [];
       let founder = dataObj.users.find(u => u.isSupreme === true || u.username.toLowerCase() === 'echovox');
@@ -850,73 +758,170 @@
         founder.isSupreme = true;
         founder.banned = false;
       }
+
+      if (!Array.isArray(dataObj.series)) dataObj.series = [];
+      dataObj.series.forEach(s => {
+        if (!Array.isArray(s.episodes)) s.episodes = [];
+        s.episodes.forEach(normalizeEpisodeServers);
+      });
     }
 
     function initApp() {
-      const embedded = window.__ECHOVOX_EMBEDDED_DATA__ || { version: 4, series: [], users: [], chat: [] };
+      const embedded = window.__ECHOVOX_EMBEDDED_DATA__ || { series: [], users: [], chat: [] };
       let stored = null;
       try {
         const raw = localStorage.getItem(LS_DATA_KEY);
         if (raw) stored = JSON.parse(raw);
       } catch (e) {}
 
-      // Dacă codul sursă de pe GitHub este prezent și valid, îl folosim ca sursă principală pentru toți vizitatorii
-      if (embedded && Array.isArray(embedded.series) && embedded.series.length > 0) {
-        state = JSON.parse(JSON.stringify(embedded));
-      } else if (stored && Array.isArray(stored.series)) {
+      if (stored && Array.isArray(stored.series) && stored.series.length >= embedded.series.length) {
         state = stored;
       } else {
         state = JSON.parse(JSON.stringify(embedded));
       }
 
       enforceFounderLock(state);
-      saveStateLocally();
+      saveStateToStorage(false);
 
       const savedUid = localStorage.getItem(LS_AUTH_KEY);
       if (savedUid && state.users.some(u => u.id === savedUid)) {
         loggedUserId = savedUid;
       }
 
+      loadGithubConfigIntoInputs();
       renderAll();
-      enrichArchiveThumbnailsInBackground();
+      enrichThumbnailsInBackground();
     }
 
-    function saveStateLocally() {
+    function saveStateToStorage(triggerGithubSync = true) {
       enforceFounderLock(state);
       try {
         localStorage.setItem(LS_DATA_KEY, JSON.stringify(state));
       } catch (e) {}
-    }
 
-    async function persistChangesToGitHubSource(showNotification = true) {
-      saveStateLocally();
-      if (!window.GitHubSourceSync || !window.GitHubSourceSync.isConnected()) {
-        if (showNotification) {
-          toast('Conectează Token-ul GitHub în «👑 Panou Fondator → ⚡ Salvare Directă GitHub» ca să se scrie direct în codul sursă!', 'info');
-        }
-        return false;
-      }
-
-      if (showNotification) {
-        toast('Se scrie modificarea direct în codul sursă GitHub...', 'info');
-      }
-
-      const res = await window.GitHubSourceSync.commitStateToGitHub(state);
-      if (res.ok) {
-        if (showNotification) {
-          toast('🟢 Salvat DIRECT în codul sursă GitHub! Site-ul se actualizează automat pentru toată lumea.', 'success');
-        }
-        return true;
-      } else {
-        if (showNotification) {
-          toast(`Eroare la scrierea pe GitHub (${res.reason}). Verifică Token-ul în Panoul Fondator.`, 'error');
-        }
-        return false;
+      if (triggerGithubSync && canAddEpisodes()) {
+        syncNowToGithub(false);
       }
     }
 
     // -------------------------------------------------------------------------
-    // 2. ROLES & PERMISSIONS
+    // 2. GITHUB DIRECT SOURCE CODE COMMIT (NO DOWNLOADS!)
+    // -------------------------------------------------------------------------
+    function getGithubConfig() {
+      try {
+        const raw = localStorage.getItem(LS_GH_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { owner: 'budelecancatalin04-max', repo: 'Echovoxcatalin', token: '' };
+    }
+
+    function loadGithubConfigIntoInputs() {
+      const cfg = getGithubConfig();
+      const o = document.getElementById('gh-owner-input');
+      const r = document.getElementById('gh-repo-input');
+      const t = document.getElementById('gh-token-input');
+      if (o && cfg.owner) o.value = cfg.owner;
+      if (r && cfg.repo) r.value = cfg.repo;
+      if (t && cfg.token) t.value = cfg.token;
+    }
+
+    async function saveGithubDirectConfig(e) {
+      e.preventDefault();
+      const owner = document.getElementById('gh-owner-input').value.trim();
+      const repo = document.getElementById('gh-repo-input').value.trim();
+      const token = document.getElementById('gh-token-input').value.trim();
+      if (!owner || !repo || !token) return;
+
+      localStorage.setItem(LS_GH_KEY, JSON.stringify({ owner, repo, token }));
+      renderNavbar();
+      await syncNowToGithub(true);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\s/g, '');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function syncNowToGithub(showFeedback = false) {
+      const cfg = getGithubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (showFeedback) toast('Introdu Token-ul GitHub mai întâi.', 'error');
+        return;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/index.html`;
+
+      try {
+        const getResp = await fetch(apiUrl, {
+          headers: {
+            Authorization: `token ${cfg.token}`,
+            Accept: 'application/vnd.github.v3+json'
+          }
+        });
+
+        if (!getResp.ok) {
+          if (showFeedback) toast('Nu s-a găsit index.html pe GitHub sau Token-ul nu are permisiunea repo.', 'error');
+          return;
+        }
+
+        const fileJson = await getResp.json();
+        const currentHtml = base64ToUtf8(fileJson.content);
+
+        const payload = {
+          version: 5,
+          series: state.series,
+          users: state.users,
+          chat: state.chat.slice(-25)
+        };
+
+        const replacementBlock = `<script id="echovox-initial-state">\n    window.__ECHOVOX_EMBEDDED_DATA__ = ${JSON.stringify(payload, null, 2)};\n  <\/script>`;
+        const updatedHtml = currentHtml.replace(
+          /<script id="echovox-initial-state">[\s\S]*?<\/script>/,
+          replacementBlock
+        );
+
+        const putResp = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `token ${cfg.token}`,
+            Accept: 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Actualizare automată Echovox Studios',
+            content: utf8ToBase64(updatedHtml),
+            sha: fileJson.sha
+          })
+        });
+
+        if (putResp.ok) {
+          if (showFeedback) {
+            toast('🟢 Salvat direct în codul sursă pe GitHub!', 'success');
+          }
+        } else if (showFeedback) {
+          toast('Eroare la scrierea pe GitHub. Verifică Token-ul.', 'error');
+        }
+      } catch (err) {
+        if (showFeedback) toast('Eroare de conexiune cu GitHub.', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. ROLES & PERMISSIONS
     // -------------------------------------------------------------------------
     function getUser() {
       if (!loggedUserId) return null;
@@ -950,7 +955,6 @@
       if (!me || !targetUser) return false;
       if (targetUser.isSupreme || targetUser.role === ROLE.FOUNDER) return false;
       if (targetUser.id === me.id) return false;
-
       if (isFounder()) return true;
       if (isAdmin()) return targetUser.role === ROLE.MODERATOR || targetUser.role === ROLE.MEMBER;
       if (me.role === ROLE.MODERATOR) return targetUser.role === ROLE.MEMBER;
@@ -971,158 +975,184 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. NAVIGATION & SEARCH
+    // 4. PLATFORM AUTO-IDENTIFICATION & STREAM RESOLVER
     // -------------------------------------------------------------------------
-    function navigateTo(view) {
-      activeView = view;
-      ['home', 'series', 'watch'].forEach(v => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) el.classList.toggle('hidden', v !== view);
-      });
-
-      document.querySelectorAll('.nav-link-btn').forEach(btn => {
-        const target = btn.getAttribute('data-nav');
-        const active = target === view;
-        btn.className = active
-          ? 'nav-link-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-echo-card text-echo-gold border border-echo-border transition cursor-pointer shrink-0'
-          : 'nav-link-btn px-3.5 py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white hover:bg-echo-surface transition cursor-pointer shrink-0';
-      });
-
-      if (view === 'home') renderHomeGrid();
-      if (view === 'series') renderSeriesGrid();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function detectPlatformName(rawUrl) {
+      const u = (rawUrl || '').toLowerCase().trim();
+      if (!u) return '';
+      if (u.includes('pixeldrain.com')) return 'Pixeldrain';
+      if (u.includes('ok.ru') || u.includes('odnoklassniki.ru')) return 'OK.ru';
+      if (u.includes('vidmoly.')) return 'Moly (VidMoly)';
+      if (u.includes('archive.org')) return 'Archive.org';
+      if (u.includes('odysee.com')) return 'Odysee';
+      if (u.includes('vk.com') || u.includes('vkvideo.ru')) return 'VK Video';
+      if (u.includes('drive.google.com')) return 'Google Drive';
+      if (u.includes('sibnet.ru')) return 'Sibnet';
+      if (u.includes('rumble.com')) return 'Rumble';
+      if (u.includes('mega.nz')) return 'Mega.nz';
+      if (u.includes('dood') || u.includes('ds2play') || u.includes('d000')) return 'Doodstream';
+      if (u.includes('filemoon')) return 'Filemoon';
+      if (u.includes('streamtape')) return 'Streamtape';
+      if (u.includes('voe.sx')) return 'VOE';
+      if (u.includes('mixdrop')) return 'Mixdrop';
+      if (u.includes('mp4upload')) return 'Mp4upload';
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
+      if (u.includes('dropbox.com')) return 'Dropbox';
+      if (/\.m3u8(\?|$)/i.test(u)) return 'HLS Stream';
+      if (/\.(mp4|webm|mkv|mov)(\?|$)/i.test(u)) return 'Direct MP4';
+      try {
+        const host = new URL(rawUrl.trim()).hostname.replace(/^www\./, '');
+        const brand = host.split('.')[0];
+        if (brand) return brand.charAt(0).toUpperCase() + brand.slice(1);
+      } catch (e) {}
+      return 'Server HD';
     }
 
-    function handleSearchInput(val) {
-      searchTerm = (val || '').trim().toLowerCase();
-      if (activeView === 'watch') {
-        navigateTo('home');
-      } else {
-        renderHomeGrid();
-        renderSeriesGrid();
+    function resolveStreamSource(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return { mode: 'unknown', label: 'Necunoscut', url: '' };
+
+      // 1. Pixeldrain
+      if (url.includes('pixeldrain.com/')) {
+        const m = url.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9_-]+)/i);
+        const id = m ? m[1] : '';
+        if (id) {
+          return {
+            mode: 'direct',
+            label: 'Pixeldrain 1080p',
+            url: `https://pixeldrain.com/api/file/${id}`,
+            embedFallback: `https://pixeldrain.com/u/${id}?embed`
+          };
+        }
       }
-    }
 
-    function resetSearch() {
-      searchTerm = '';
-      const inp = document.getElementById('navbar-search-input');
-      if (inp) inp.value = '';
-      renderHomeGrid();
-      renderSeriesGrid();
+      // 2. OK.ru
+      if (url.includes('ok.ru/') || url.includes('odnoklassniki.ru/')) {
+        const m = url.match(/(?:video|videoembed)\/(\d+)/i);
+        const id = m ? m[1] : '';
+        return {
+          mode: 'iframe',
+          label: 'OK.ru HD',
+          url: id ? `https://ok.ru/videoembed/${id}?autoplay=1` : url
+        };
+      }
+
+      // 3. VidMoly (Moly)
+      if (url.includes('vidmoly.')) {
+        if (url.includes('/embed-')) {
+          return { mode: 'iframe', label: 'Moly (VidMoly)', url };
+        }
+        const m = url.match(/(https?:\/\/[^/]+)\/(?:w\/)?([a-zA-Z0-9_-]+)/i);
+        if (m) {
+          return { mode: 'iframe', label: 'Moly (VidMoly)', url: `${m[1]}/embed-${m[2]}.html` };
+        }
+      }
+
+      // 4. Internet Archive
+      if (url.includes('archive.org/')) {
+        const m = url.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/i);
+        const id = m ? m[1] : '';
+        if (url.includes('/download/') && /\.(mp4|webm|mkv|m4v)(\?|$)/i.test(url)) {
+          return { mode: 'direct', label: 'Archive.org MP4', url, identifier: id };
+        }
+        return {
+          mode: 'archive',
+          label: 'Archive.org HD',
+          identifier: id,
+          embedUrl: id ? `https://archive.org/embed/${id}?autoplay=1` : url
+        };
+      }
+
+      // 5. VK Video
+      if (url.includes('vk.com/') || url.includes('vkvideo.ru/')) {
+        if (url.includes('video_ext.php')) return { mode: 'iframe', label: 'VK Video HD', url };
+        const m = url.match(/video(-?\d+)_(\d+)/i);
+        if (m) {
+          return {
+            mode: 'iframe',
+            label: 'VK Video HD',
+            url: `https://vk.com/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2&autoplay=1`
+          };
+        }
+      }
+
+      // 6. Sibnet
+      if (url.includes('sibnet.ru/')) {
+        const m = url.match(/video(\d+)/i) || url.match(/videoid=(\d+)/i);
+        if (m) {
+          return {
+            mode: 'iframe',
+            label: 'Sibnet HD',
+            url: `https://video.sibnet.ru/shell.php?videoid=${m[1]}`
+          };
+        }
+      }
+
+      // 7. Mega.nz
+      if (url.includes('mega.nz/')) {
+        if (url.includes('/embed/')) return { mode: 'iframe', label: 'Mega.nz HD', url };
+        const embed = url.replace('/file/', '/embed/');
+        return { mode: 'iframe', label: 'Mega.nz HD', url: embed };
+      }
+
+      // 8. Odysee
+      if (url.includes('odysee.com/')) {
+        if (url.includes('/$/embed/')) return { mode: 'iframe', label: 'Odysee HD', url };
+        const path = url.replace(/^https?:\/\/(www\.)?odysee\.com\//i, '');
+        return { mode: 'iframe', label: 'Odysee HD', url: `https://odysee.com/$/embed/${path}` };
+      }
+
+      // 9. Google Drive
+      if (url.includes('drive.google.com')) {
+        const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        const fid = m ? m[1] : '';
+        return {
+          mode: 'iframe',
+          label: 'Google Drive HD',
+          url: fid ? `https://drive.google.com/file/d/${fid}/preview` : url
+        };
+      }
+
+      // 10. Doodstream / Filemoon / Streamtape / VOE / Mixdrop
+      if (/(dood|ds2play|d000|filemoon|streamtape|voe\.sx|mixdrop)/i.test(url)) {
+        const embed = url
+          .replace(/\/d\//i, '/e/')
+          .replace(/\/f\//i, '/e/')
+          .replace(/\/v\//i, '/e/');
+        return { mode: 'iframe', label: detectPlatformName(url), url: embed };
+      }
+
+      // 11. Dropbox
+      if (url.includes('dropbox.com')) {
+        const direct = url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace(/[?&]dl=[01]/, '');
+        return { mode: 'direct', label: 'Dropbox HD', url: direct };
+      }
+
+      // 12. YouTube
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt) {
+        return {
+          mode: 'iframe',
+          label: 'YouTube HD',
+          url: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&modestbranding=1`
+        };
+      }
+
+      // 13. HLS (.m3u8)
+      if (/\.m3u8(\?|$)/i.test(url)) {
+        return { mode: 'hls', label: 'HLS 1080p', url };
+      }
+
+      // 14. Direct MP4 / WebM
+      if (/\.(mp4|webm|ogg|mkv|mov)(\?|$)/i.test(url)) {
+        return { mode: 'direct', label: 'Direct MP4 HD', url };
+      }
+
+      return { mode: 'iframe', label: detectPlatformName(url), url };
     }
 
     // -------------------------------------------------------------------------
-    // 4. AUTHENTICATION
-    // -------------------------------------------------------------------------
-    function openAuthModal(tab = 'login') {
-      setAuthTab(tab);
-      document.getElementById('login-error').classList.add('hidden');
-      document.getElementById('reg-error').classList.add('hidden');
-      const m = document.getElementById('auth-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeAuthModal() {
-      const m = document.getElementById('auth-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function setAuthTab(tab) {
-      const loginForm = document.getElementById('login-form');
-      const regForm = document.getElementById('register-form');
-      const btnLogin = document.getElementById('auth-tab-login');
-      const btnReg = document.getElementById('auth-tab-register');
-
-      if (tab === 'login') {
-        loginForm.classList.remove('hidden');
-        regForm.classList.add('hidden');
-        btnLogin.className = 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer';
-        btnReg.className = 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
-      } else {
-        loginForm.classList.add('hidden');
-        regForm.classList.remove('hidden');
-        btnReg.className = 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer';
-        btnLogin.className = 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
-      }
-    }
-
-    function submitLogin(e) {
-      e.preventDefault();
-      const uname = document.getElementById('login-user-input').value.trim();
-      const pass = document.getElementById('login-pass-input').value;
-      const errEl = document.getElementById('login-error');
-
-      const found = state.users.find(
-        u => u.username.toLowerCase() === uname.toLowerCase() && u.password === pass
-      );
-
-      if (!found) {
-        errEl.textContent = 'Nume utilizator sau parolă incorectă.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      loggedUserId = found.id;
-      localStorage.setItem(LS_AUTH_KEY, found.id);
-      closeAuthModal();
-      e.target.reset();
-      renderAll();
-      if (activeView === 'watch') renderChat();
-      toast(`Bun venit, ${found.username}!`, 'success');
-    }
-
-    async function submitRegister(e) {
-      e.preventDefault();
-      const uname = document.getElementById('reg-user-input').value.trim();
-      const pass = document.getElementById('reg-pass-input').value;
-      const errEl = document.getElementById('reg-error');
-
-      if (uname.length < 2) {
-        errEl.textContent = 'Numele trebuie să aibă minim 2 caractere.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (state.users.some(u => u.username.toLowerCase() === uname.toLowerCase())) {
-        errEl.textContent = 'Acest nume de utilizator este deja folosit.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const newMember = {
-        id: 'user-' + Date.now(),
-        username: uname,
-        password: pass,
-        role: ROLE.MEMBER,
-        isSupreme: false,
-        banned: false,
-        createdAt: 'Membru Nou'
-      };
-
-      state.users.push(newMember);
-      saveStateLocally();
-
-      loggedUserId = newMember.id;
-      localStorage.setItem(LS_AUTH_KEY, newMember.id);
-      closeAuthModal();
-      e.target.reset();
-      renderAll();
-      if (activeView === 'watch') renderChat();
-      toast(`Cont creat cu gradul Membru! Bun venit, ${newMember.username}!`, 'success');
-    }
-
-    function logout() {
-      loggedUserId = null;
-      localStorage.removeItem(LS_AUTH_KEY);
-      renderAll();
-      if (activeView === 'watch') renderChat();
-      toast('Te-ai deconectat.', 'info');
-    }
-
-    // -------------------------------------------------------------------------
-    // 5. AUTOMATIC VIDEO FRAME / THUMBNAIL EXTRACTOR
+    // 5. AUTOMATIC THUMBNAIL / FRAME EXTRACTOR
     // -------------------------------------------------------------------------
     function generateAnimePosterSvg(seriesTitle, epNumber = null) {
       const safeTitle = escapeXml(seriesTitle || 'Echovox Anime');
@@ -1135,13 +1165,8 @@
               <stop offset="55%" stop-color="#1B1142"/>
               <stop offset="100%" stop-color="#130B2E"/>
             </linearGradient>
-            <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-              <stop offset="0%" stop-color="#FACC15" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#130B2E" stop-opacity="0"/>
-            </radialGradient>
           </defs>
           <rect width="640" height="360" fill="url(#bg)"/>
-          <rect width="640" height="360" fill="url(#glow)"/>
           <rect x="268" y="96" width="104" height="104" rx="28" fill="#130B2E" fill-opacity="0.72" stroke="#FACC15" stroke-width="2.5"/>
           <polygon points="308,126 308,170 344,148" fill="#FACC15"/>
           <text x="320" y="242" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="25" font-weight="800">${safeTitle}</text>
@@ -1162,12 +1187,12 @@
 
     async function fetchArchiveBestThumbnail(identifier) {
       if (!identifier) return null;
-      const fallbackServiceUrl = `https://archive.org/services/img/${encodeURIComponent(identifier)}`;
+      const fallbackUrl = `https://archive.org/services/img/${encodeURIComponent(identifier)}`;
       try {
         const resp = await fetch(`https://archive.org/metadata/${encodeURIComponent(identifier)}`);
-        if (!resp.ok) return fallbackServiceUrl;
+        if (!resp.ok) return fallbackUrl;
         const json = await resp.json();
-        if (!json || !Array.isArray(json.files)) return fallbackServiceUrl;
+        if (!json || !Array.isArray(json.files)) return fallbackUrl;
 
         const thumbFile =
           json.files.find(f => f.format === 'Thumbnail' && f.name) ||
@@ -1175,15 +1200,12 @@
           json.files.find(f => f.name && /\.(jpg|jpeg|png)$/i.test(f.name) && !/gif/i.test(f.name));
 
         if (thumbFile && thumbFile.name) {
-          const encodedPath = thumbFile.name
-            .split('/')
-            .map(part => encodeURIComponent(part))
-            .join('/');
+          const encodedPath = thumbFile.name.split('/').map(p => encodeURIComponent(p)).join('/');
           return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodedPath}`;
         }
-        return fallbackServiceUrl;
+        return fallbackUrl;
       } catch (e) {
-        return fallbackServiceUrl;
+        return fallbackUrl;
       }
     }
 
@@ -1196,16 +1218,16 @@
         vid.preload = 'metadata';
 
         let done = false;
-        const finish = result => {
+        const finish = res => {
           if (done) return;
           done = true;
           clearTimeout(timer);
           vid.removeAttribute('src');
           vid.load();
-          resolve(result);
+          resolve(res);
         };
 
-        const timer = setTimeout(() => finish(null), 7000);
+        const timer = setTimeout(() => finish(null), 6500);
 
         vid.onloadedmetadata = () => {
           const dur = isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 10;
@@ -1217,9 +1239,8 @@
             const canvas = document.createElement('canvas');
             canvas.width = 640;
             canvas.height = 360;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.82));
+            canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
+            finish(canvas.toDataURL('image/jpeg', 0.82));
           } catch (err) {
             finish(null);
           }
@@ -1234,10 +1255,14 @@
       const url = (rawUrl || '').trim();
       if (!url) return '';
 
+      if (url.includes('pixeldrain.com/')) {
+        const m = url.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9_-]+)/i);
+        if (m) return `https://pixeldrain.com/api/file/${m[1]}/thumbnail`;
+      }
+
       if (url.includes('archive.org/')) {
         const m = url.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/i);
-        const id = m ? m[1] : '';
-        if (id) return await fetchArchiveBestThumbnail(id);
+        if (m && m[1]) return await fetchArchiveBestThumbnail(m[1]);
       }
 
       const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -1258,42 +1283,26 @@
         } catch (e) {}
       }
 
-      if (url.includes('vimeo.com/')) {
-        try {
-          const oembed = await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(url)}`);
-          if (oembed.ok) {
-            const data = await oembed.json();
-            if (data && data.thumbnail_url) return data.thumbnail_url;
-          }
-        } catch (e) {}
-      }
-
-      const directUrl = url.includes('dropbox.com')
-        ? url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace(/[?&]dl=[01]/, '')
-        : url;
-
-      if (/\.(mp4|webm|ogg|m4v)(\?|$)/i.test(directUrl)) {
-        const captured = await captureFrameFromVideoUrl(directUrl);
-        if (captured) return captured;
+      if (/\.(mp4|webm|ogg|m4v)(\?|$)/i.test(url)) {
+        const cap = await captureFrameFromVideoUrl(url);
+        if (cap) return cap;
       }
 
       return '';
     }
 
-    async function enrichArchiveThumbnailsInBackground() {
+    async function enrichThumbnailsInBackground() {
       let updated = false;
       for (const s of state.series) {
         for (const ep of s.episodes || []) {
-          if (ep.url && ep.url.includes('archive.org/')) {
-            const m = ep.url.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/i);
-            const id = m ? m[1] : '';
-            if (id && (!ep.thumbnailUrl || ep.thumbnailUrl.includes('/services/img/'))) {
-              const best = await fetchArchiveBestThumbnail(id);
+          const firstUrl = (ep.servers && ep.servers[0] && ep.servers[0].url) || ep.url || '';
+          if (firstUrl.includes('archive.org/')) {
+            const m = firstUrl.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/i);
+            if (m && m[1] && (!ep.thumbnailUrl || ep.thumbnailUrl.includes('/services/img/'))) {
+              const best = await fetchArchiveBestThumbnail(m[1]);
               if (best && best !== ep.thumbnailUrl) {
                 ep.thumbnailUrl = best;
-                if (!s.posterUrl || s.posterUrl.includes('/services/img/')) {
-                  s.posterUrl = best;
-                }
+                if (!s.posterUrl || s.posterUrl.includes('/services/img/')) s.posterUrl = best;
                 updated = true;
               }
             }
@@ -1301,7 +1310,7 @@
         }
       }
       if (updated) {
-        saveStateLocally();
+        saveStateToStorage(false);
         renderHomeGrid();
         renderSeriesGrid();
       }
@@ -1318,7 +1327,46 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. HOME PAGE & SERII ANIME RENDERING
+    // 6. NAVIGATION & SEARCH
+    // -------------------------------------------------------------------------
+    function navigateTo(view) {
+      activeView = view;
+      ['home', 'series', 'watch'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-link-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = active
+          ? 'nav-link-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-echo-card text-echo-gold border border-echo-border transition cursor-pointer shrink-0'
+          : 'nav-link-btn px-3.5 py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white hover:bg-echo-surface transition cursor-pointer shrink-0';
+      });
+
+      if (view === 'home') renderHomeGrid();
+      if (view === 'series') renderSeriesGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearchInput(val) {
+      searchTerm = (val || '').trim().toLowerCase();
+      if (activeView === 'watch') navigateTo('home');
+      else {
+        renderHomeGrid();
+        renderSeriesGrid();
+      }
+    }
+
+    function resetSearch() {
+      searchTerm = '';
+      const inp = document.getElementById('navbar-search-input');
+      if (inp) inp.value = '';
+      renderHomeGrid();
+      renderSeriesGrid();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. HOME & SERIES GRIDS
     // -------------------------------------------------------------------------
     function renderHomeGrid() {
       const grid = document.getElementById('home-episodes-grid');
@@ -1328,14 +1376,11 @@
 
       let list = [];
       state.series.forEach(s => {
-        (s.episodes || []).forEach(ep => {
-          list.push({ series: s, ep });
-        });
+        (s.episodes || []).forEach(ep => list.push({ series: s, ep }));
       });
 
-      if (sortVal === 'newest') {
-        list.reverse();
-      } else if (sortVal === 'az') {
+      if (sortVal === 'newest') list.reverse();
+      else if (sortVal === 'az') {
         list.sort((a, b) => a.series.title.localeCompare(b.series.title) || a.ep.epNumber - b.ep.epNumber);
       }
 
@@ -1356,33 +1401,26 @@
       empty.classList.add('hidden');
 
       list.forEach(({ series, ep }) => {
+        normalizeEpisodeServers(ep);
         const fallbackSvg = generateAnimePosterSvg(series.title, ep.epNumber);
-        const candidateThumb =
-          (ep.thumbnailUrl && ep.thumbnailUrl.trim()) ||
-          (series.posterUrl && series.posterUrl.trim()) ||
-          fallbackSvg;
+        const candidateThumb = (ep.thumbnailUrl && ep.thumbnailUrl.trim()) || (series.posterUrl && series.posterUrl.trim()) || fallbackSvg;
+        const srvCount = ep.servers.length;
 
         const card = document.createElement('article');
-        card.onclick = () => openWatchView(series.id, ep.id);
+        card.onclick = () => openWatchView(series.id, ep.id, 0);
         card.className = 'anime-card group rounded-2xl overflow-hidden bg-echo-surface border border-echo-border flex flex-col cursor-pointer';
 
         card.innerHTML = `
           <div class="relative aspect-video bg-echo-bg overflow-hidden">
-            <img
-              src="${escapeHtml(candidateThumb)}"
-              alt="${escapeHtml(series.title)}"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
+            <img src="${escapeHtml(candidateThumb)}" alt="${escapeHtml(series.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <div class="absolute inset-0 bg-gradient-to-t from-echo-bg/90 via-transparent to-black/25"></div>
-
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-echo-gold text-echo-bg text-[11px] font-extrabold shadow">
               EP ${ep.epNumber}
             </span>
-
             <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-echo-bg/85 text-white border border-echo-border text-[10px] font-extrabold">
               ${escapeHtml(ep.quality || '1080p')}
             </span>
-
+            ${srvCount > 1 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-echo-card/90 border border-echo-gold/40 text-echo-gold text-[10px] font-extrabold">${srvCount} Servere</span>` : ''}
             <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <div class="w-11 h-11 rounded-full bg-echo-gold text-echo-bg flex items-center justify-center shadow-xl">
                 <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -1408,7 +1446,6 @@
 
         const imgEl = card.querySelector('img');
         imgEl.onerror = () => handleThumbImgError(imgEl, fallbackSvg, candidateThumb);
-
         grid.appendChild(card);
       });
     }
@@ -1429,29 +1466,19 @@
         const epCount = (series.episodes || []).length;
         const firstEp = epCount > 0 ? series.episodes[0] : null;
         const fallbackSvg = generateAnimePosterSvg(series.title, null);
-        const candidateThumb =
-          (series.posterUrl && series.posterUrl.trim()) ||
-          (firstEp && firstEp.thumbnailUrl && firstEp.thumbnailUrl.trim()) ||
-          fallbackSvg;
+        const candidateThumb = (series.posterUrl && series.posterUrl.trim()) || (firstEp && firstEp.thumbnailUrl) || fallbackSvg;
 
         const card = document.createElement('article');
-        card.onclick = () => {
-          if (firstEp) openWatchView(series.id, firstEp.id);
-        };
+        card.onclick = () => { if (firstEp) openWatchView(series.id, firstEp.id, 0); };
         card.className = 'anime-card group rounded-2xl overflow-hidden bg-echo-surface border border-echo-border flex flex-col cursor-pointer';
 
         card.innerHTML = `
           <div class="relative aspect-video bg-echo-bg overflow-hidden">
-            <img
-              src="${escapeHtml(candidateThumb)}"
-              alt="${escapeHtml(series.title)}"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
+            <img src="${escapeHtml(candidateThumb)}" alt="${escapeHtml(series.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-echo-bg/90 text-echo-gold border border-echo-border text-[11px] font-extrabold">
               ${epCount} ${epCount === 1 ? 'Episod' : 'Episoade'}
             </span>
           </div>
-
           <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
             <h2 class="text-sm font-extrabold text-white group-hover:text-echo-gold transition line-clamp-1">
               ${escapeHtml(series.title)}
@@ -1464,68 +1491,13 @@
 
         const imgEl = card.querySelector('img');
         imgEl.onerror = () => handleThumbImgError(imgEl, fallbackSvg, candidateThumb);
-
         grid.appendChild(card);
       });
     }
 
     // -------------------------------------------------------------------------
-    // 7. WATCH VIEW & SMART STREAM RESOLVER
+    // 8. WATCH VIEW & STRICT ONLY-PROVIDED-SERVERS SELECTOR
     // -------------------------------------------------------------------------
-    function resolveStreamSource(rawUrl) {
-      const url = (rawUrl || '').trim();
-      if (!url) return { mode: 'unknown', label: 'Necunoscut', url: '' };
-
-      if (url.includes('archive.org/')) {
-        const m = url.match(/archive\.org\/(?:details|embed|download)\/([^/?#]+)/i);
-        const id = m ? m[1] : '';
-        if (url.includes('/download/') && /\.(mp4|webm|mkv|m4v)(\?|$)/i.test(url)) {
-          return { mode: 'direct', label: 'Internet Archive MP4', url, identifier: id };
-        }
-        return {
-          mode: 'archive',
-          label: 'Internet Archive HD',
-          identifier: id,
-          embedUrl: id ? `https://archive.org/embed/${id}?autoplay=1` : url
-        };
-      }
-
-      if (url.includes('odysee.com/')) {
-        if (url.includes('/$/embed/')) return { mode: 'iframe', label: 'Odysee HD', url };
-        const path = url.replace(/^https?:\/\/(www\.)?odysee\.com\//i, '');
-        return { mode: 'iframe', label: 'Odysee HD', url: `https://odysee.com/$/embed/${path}` };
-      }
-
-      if (url.includes('drive.google.com')) {
-        const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        const fid = m ? m[1] : '';
-        return {
-          mode: 'iframe',
-          label: 'Google Drive HD',
-          url: fid ? `https://drive.google.com/file/d/${fid}/preview` : url
-        };
-      }
-
-      if (url.includes('dropbox.com')) {
-        const direct = url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace(/[?&]dl=[01]/, '');
-        return { mode: 'direct', label: 'Dropbox Direct HD', url: direct };
-      }
-
-      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (yt) {
-        return {
-          mode: 'iframe',
-          label: 'YouTube HD',
-          url: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&modestbranding=1`
-        };
-      }
-
-      if (/\.m3u8(\?|$)/i.test(url)) return { mode: 'hls', label: 'HLS 1080p', url };
-      if (/\.(mp4|webm|ogg|mkv|mov)(\?|$)/i.test(url)) return { mode: 'direct', label: 'Direct MP4 HD', url };
-
-      return { mode: 'iframe', label: 'Stream HD', url };
-    }
-
     async function fetchArchiveDirectMp4(identifier) {
       if (!identifier) return null;
       try {
@@ -1542,21 +1514,53 @@
       }
     }
 
-    function openWatchView(seriesId, episodeId) {
+    function openWatchView(seriesId, episodeId, serverIdx = 0) {
       const series = state.series.find(s => s.id === seriesId);
       if (!series || !series.episodes || series.episodes.length === 0) return;
       const episode = series.episodes.find(e => e.id === episodeId) || series.episodes[0];
+      normalizeEpisodeServers(episode);
 
       watchSeriesId = series.id;
       watchEpisodeId = episode.id;
+      watchServerIndex = Math.min(Math.max(0, serverIdx), Math.max(0, episode.servers.length - 1));
 
       navigateTo('watch');
-      loadEpisodeIntoPlayer(series, episode);
+      loadEpisodeIntoPlayer(series, episode, watchServerIndex);
+      renderWatchServerButtons(series, episode);
       renderWatchEpisodeButtons(series);
       renderChat();
     }
 
-    async function loadEpisodeIntoPlayer(series, episode) {
+    function renderWatchServerButtons(series, episode) {
+      const bar = document.getElementById('watch-servers-bar');
+      const container = document.getElementById('watch-server-buttons');
+      container.innerHTML = '';
+
+      const servers = (episode.servers || []).filter(s => s && isValidStreamUrl(s.url));
+      if (servers.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      servers.forEach((srv, idx) => {
+        const active = idx === watchServerIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          watchServerIndex = idx;
+          loadEpisodeIntoPlayer(series, episode, idx);
+          renderWatchServerButtons(series, episode);
+        };
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl bg-echo-gold text-echo-bg font-extrabold text-xs shadow flex items-center gap-1.5 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-xs font-bold text-white transition flex items-center gap-1.5 cursor-pointer';
+        btn.innerHTML = `<span>${active ? '▶' : '⚡'}</span><span>${escapeHtml(srv.name)}</span>`;
+        container.appendChild(btn);
+      });
+    }
+
+    async function loadEpisodeIntoPlayer(series, episode, serverIdx = 0) {
       if (hlsInstance) {
         hlsInstance.destroy();
         hlsInstance = null;
@@ -1565,17 +1569,20 @@
       const viewport = document.getElementById('player-viewport');
       viewport.innerHTML = '';
 
+      const servers = (episode.servers || []).filter(s => s && isValidStreamUrl(s.url));
+      const activeServer = servers[serverIdx] || servers[0] || { name: 'Stream', url: episode.url };
+
       document.getElementById('watch-series-title').textContent = series.title;
-      document.getElementById('watch-episode-subtitle').textContent = `${episode.title} (EP ${episode.epNumber})`;
+      document.getElementById('watch-episode-subtitle').textContent = `${episode.title} (EP ${episode.epNumber}) • Server: ${activeServer.name}`;
       document.getElementById('watch-quality-badge').textContent = episode.quality || '1080p';
-      document.getElementById('watch-external-source-link').href = episode.url;
+      document.getElementById('watch-external-source-link').href = activeServer.url;
 
       const idx = series.episodes.findIndex(e => e.id === episode.id);
       document.getElementById('btn-prev-ep').disabled = idx <= 0;
       document.getElementById('btn-next-ep').disabled = idx < 0 || idx >= series.episodes.length - 1;
 
-      const info = resolveStreamSource(episode.url);
-      document.getElementById('watch-source-type-label').textContent = info.label;
+      const info = resolveStreamSource(activeServer.url);
+      document.getElementById('watch-source-type-label').textContent = `${activeServer.name} (${info.label})`;
 
       const archiveToggleBtn = document.getElementById('btn-toggle-archive-player');
       archiveToggleBtn.classList.toggle('hidden', info.mode !== 'archive');
@@ -1589,7 +1596,7 @@
             </div>
           `;
           const directMp4 = await fetchArchiveDirectMp4(info.identifier);
-          if (watchEpisodeId !== episode.id) return;
+          if (watchEpisodeId !== episode.id || watchServerIndex !== serverIdx) return;
 
           if (directMp4) {
             mountHtml5Player(directMp4, false, () => mountIframe(info.embedUrl));
@@ -1601,7 +1608,7 @@
       }
 
       if (info.mode === 'direct') {
-        mountHtml5Player(info.url, false);
+        mountHtml5Player(info.url, false, info.embedFallback ? () => mountIframe(info.embedFallback) : null);
         return;
       }
 
@@ -1669,7 +1676,7 @@
       const series = state.series.find(s => s.id === watchSeriesId);
       const ep = series ? series.episodes.find(e => e.id === watchEpisodeId) : null;
       if (series && ep) {
-        loadEpisodeIntoPlayer(series, ep);
+        loadEpisodeIntoPlayer(series, ep, watchServerIndex);
         toast(archiveUseEmbed ? 'Player Embed activat.' : 'Player Direct MP4 activat.', 'info');
       }
     }
@@ -1679,20 +1686,19 @@
       if (!series) return;
       const idx = series.episodes.findIndex(e => e.id === watchEpisodeId);
       const target = series.episodes[idx + offset];
-      if (target) openWatchView(series.id, target.id);
+      if (target) openWatchView(series.id, target.id, 0);
     }
 
     function renderWatchEpisodeButtons(series) {
       const container = document.getElementById('watch-episode-buttons');
-      const title = document.getElementById('watch-ep-list-title');
-      title.textContent = `Episoade (${series.episodes.length})`;
+      document.getElementById('watch-ep-list-title').textContent = `Episoade (${series.episodes.length})`;
       container.innerHTML = '';
 
       series.episodes.forEach(ep => {
         const active = ep.id === watchEpisodeId;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => openWatchView(series.id, ep.id);
+        btn.onclick = () => openWatchView(series.id, ep.id, 0);
         btn.className = active
           ? 'px-3.5 py-2 rounded-xl bg-echo-gold text-echo-bg font-extrabold text-xs shadow cursor-pointer'
           : 'px-3.5 py-2 rounded-xl bg-echo-card hover:bg-echo-border border border-echo-border text-xs font-bold text-white transition cursor-pointer';
@@ -1707,7 +1713,7 @@
         video.playbackRate = parseFloat(val) || 1;
         toast(`Viteză: ${val}x`, 'info');
       } else {
-        toast('Viteza funcționează pe playerul Direct MP4.', 'info');
+        toast('Viteza funcționează pe serverele Direct MP4 (Pixeldrain / Archive).', 'info');
       }
     }
 
@@ -1729,7 +1735,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. SUBTITLE (.SRT -> .VTT)
+    // 9. SUBTITLE (.SRT -> .VTT)
     // -------------------------------------------------------------------------
     function handleSubtitleUpload(event) {
       const file = event.target.files[0];
@@ -1758,15 +1764,104 @@
           document.getElementById('subtitle-upload-text').textContent = `Subtitrare: ${file.name.slice(0, 16)}`;
           toast('Subtitrare încărcată!', 'success');
         } else {
-          toast('Comută pe «Direct MP4» pentru subtitrare.', 'info');
+          toast('Selectează un server Direct MP4 (ex. Pixeldrain) pentru subtitrare.', 'info');
         }
       };
       reader.readAsText(file, 'UTF-8');
     }
 
     // -------------------------------------------------------------------------
-    // 9. LIVE CHAT #anime-watch & BAN CHAT
+    // 10. AUTHENTICATION & CHAT
     // -------------------------------------------------------------------------
+    function openAuthModal(tab = 'login') {
+      setAuthTab(tab);
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+      const m = document.getElementById('auth-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const m = document.getElementById('auth-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const uname = document.getElementById('login-user-input').value.trim();
+      const pass = document.getElementById('login-pass-input').value;
+      const errEl = document.getElementById('login-error');
+
+      const found = state.users.find(u => u.username.toLowerCase() === uname.toLowerCase() && u.password === pass);
+      if (!found) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      loggedUserId = found.id;
+      localStorage.setItem(LS_AUTH_KEY, found.id);
+      closeAuthModal();
+      e.target.reset();
+      renderAll();
+      if (activeView === 'watch') renderChat();
+      toast(`Bun venit, ${found.username}!`, 'success');
+    }
+
+    function submitRegister(e) {
+      e.preventDefault();
+      const uname = document.getElementById('reg-user-input').value.trim();
+      const pass = document.getElementById('reg-pass-input').value;
+      const errEl = document.getElementById('reg-error');
+
+      if (state.users.some(u => u.username.toLowerCase() === uname.toLowerCase())) {
+        errEl.textContent = 'Acest nume de utilizator este deja folosit.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newMember = {
+        id: 'user-' + Date.now(),
+        username: uname,
+        password: pass,
+        role: ROLE.MEMBER,
+        isSupreme: false,
+        banned: false,
+        createdAt: 'Membru Nou'
+      };
+
+      state.users.push(newMember);
+      saveStateToStorage(false);
+      loggedUserId = newMember.id;
+      localStorage.setItem(LS_AUTH_KEY, newMember.id);
+      closeAuthModal();
+      e.target.reset();
+      renderAll();
+      if (activeView === 'watch') renderChat();
+      toast(`Cont creat! Bun venit, ${newMember.username}!`, 'success');
+    }
+
+    function logout() {
+      loggedUserId = null;
+      localStorage.removeItem(LS_AUTH_KEY);
+      renderAll();
+      if (activeView === 'watch') renderChat();
+      toast('Te-ai deconectat.', 'info');
+    }
+
     function renderChat() {
       const feed = document.getElementById('chat-feed');
       feed.innerHTML = '';
@@ -1784,17 +1879,7 @@
               ${roleBadge(msg.role, msg.role === ROLE.FOUNDER)}
             </div>
             <div class="flex items-center gap-1.5">
-              ${
-                showBan
-                  ? `<button type="button" onclick="toggleBan('${userRecord.id}')" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
-                      userRecord.banned
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                        : 'bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-400/40'
-                    } cursor-pointer">
-                      ${userRecord.banned ? 'Unban' : 'Ban Chat'}
-                    </button>`
-                  : ''
-              }
+              ${showBan ? `<button type="button" onclick="toggleBan('${userRecord.id}')" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${userRecord.banned ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-400/40'} cursor-pointer">${userRecord.banned ? 'Unban' : 'Ban Chat'}</button>` : ''}
               <span class="text-[10px] text-echo-lavenderLight/60">${escapeHtml(msg.time || '')}</span>
             </div>
           </div>
@@ -1812,11 +1897,7 @@
       const user = getUser();
 
       if (user && user.banned) {
-        box.innerHTML = `
-          <div class="p-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-center text-xs font-extrabold text-red-300">
-            🚫 Ai primit Ban pe chat.
-          </div>
-        `;
+        box.innerHTML = `<div class="p-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-center text-xs font-extrabold text-red-300">🚫 Ai primit Ban pe chat.</div>`;
         return;
       }
 
@@ -1829,9 +1910,7 @@
           </div>
           <div class="flex gap-1.5">
             <input id="chat-msg-input" type="text" required maxlength="220" placeholder="Scrie un mesaj..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold" />
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs cursor-pointer shrink-0">
-              Trimite
-            </button>
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-echo-gold hover:bg-echo-goldHover text-echo-bg font-extrabold text-xs cursor-pointer shrink-0">Trimite</button>
           </div>
         </form>
       `;
@@ -1858,13 +1937,13 @@
       });
 
       if (state.chat.length > 50) state.chat = state.chat.slice(-50);
-      saveStateLocally();
+      saveStateToStorage(false);
       inp.value = '';
       renderChat();
     }
 
     // -------------------------------------------------------------------------
-    // 10. + ADAUGĂ EPISOD MODAL (SCRIE DIRECT ÎN CODUL SURSĂ GITHUB)
+    // 11. + ADAUGĂ EPISOD MODAL (AUTO-DETECT CLOUD & LIVE VISITOR PREVIEW)
     // -------------------------------------------------------------------------
     function openAddEpisodeModal() {
       if (!canAddEpisodes()) {
@@ -1876,6 +1955,11 @@
       populateAddSeriesSelect();
       toggleAddSeriesInputs();
       resetThumbnailPreviewBox();
+
+      const list = document.getElementById('add-servers-list');
+      list.innerHTML = '';
+      addServerRowInput('', '', true);
+      updateVisitorServersPreview();
 
       const m = document.getElementById('add-episode-modal');
       m.classList.remove('hidden');
@@ -1889,6 +1973,130 @@
       if (localFrameVideoEl && localFrameVideoEl.src) {
         URL.revokeObjectURL(localFrameVideoEl.src);
         localFrameVideoEl = null;
+      }
+    }
+
+    function updateVisitorServersPreview() {
+      const previewBox = document.getElementById('visitor-servers-preview-box');
+      const chipsContainer = document.getElementById('visitor-servers-preview-chips');
+      const rows = Array.from(document.querySelectorAll('#add-servers-list .server-input-row'));
+
+      const validItems = [];
+      rows.forEach(r => {
+        const u = r.querySelector('.srv-url-inp').value.trim();
+        const n = r.querySelector('.srv-name-inp').value.trim();
+        if (isValidStreamUrl(u)) {
+          validItems.push(n || detectPlatformName(u));
+        }
+      });
+
+      if (validItems.length === 0) {
+        previewBox.classList.add('hidden');
+        chipsContainer.innerHTML = '';
+        return;
+      }
+
+      previewBox.classList.remove('hidden');
+      chipsContainer.innerHTML = validItems.map((label, idx) => `
+        <span class="px-2.5 py-1 rounded-lg ${idx === 0 ? 'bg-echo-gold text-echo-bg font-extrabold' : 'bg-echo-card border border-echo-border text-white font-bold'} text-[11px]">
+          ${idx === 0 ? '▶ ' : '⚡ '}${escapeHtml(label)}
+        </span>
+      `).join('');
+    }
+
+    function addServerRowInput(initialUrl = '', initialName = '', isFirst = false) {
+      const list = document.getElementById('add-servers-list');
+      const row = document.createElement('div');
+      row.className = 'server-input-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-echo-surface border border-echo-border';
+
+      row.innerHTML = `
+        <div class="sm:col-span-7">
+          <input
+            type="url"
+            value="${escapeHtml(initialUrl)}"
+            placeholder="Lipește link-ul (Pixeldrain, OK.ru, Moly, Archive, Odysee, VK...)"
+            class="srv-url-inp w-full px-3 py-1.5 rounded-lg bg-echo-bg border border-echo-border text-xs text-white focus:outline-none focus:border-echo-gold"
+          />
+        </div>
+        <div class="sm:col-span-4 relative">
+          <input
+            type="text"
+            value="${escapeHtml(initialName)}"
+            placeholder="Platformă detectată automat..."
+            class="srv-name-inp w-full px-3 py-1.5 rounded-lg bg-echo-bg border border-echo-border text-xs font-extrabold text-echo-gold focus:outline-none focus:border-echo-gold"
+          />
+        </div>
+        <div class="sm:col-span-1 flex justify-end">
+          ${isFirst
+            ? `<span class="text-[10px] font-extrabold text-echo-lavenderLight px-1.5">#1</span>`
+            : `<button type="button" class="remove-srv-btn px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 text-xs font-extrabold cursor-pointer" title="Elimină acest link">✕</button>`
+          }
+        </div>
+      `;
+
+      const urlInp = row.querySelector('.srv-url-inp');
+      const nameInp = row.querySelector('.srv-name-inp');
+      const removeBtn = row.querySelector('.remove-srv-btn');
+
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          row.remove();
+          updateVisitorServersPreview();
+        });
+      }
+
+      urlInp.addEventListener('input', () => {
+        const val = urlInp.value.trim();
+        if (val && !nameInp.dataset.manualEdit) {
+          nameInp.value = detectPlatformName(val);
+        } else if (!val && !nameInp.dataset.manualEdit) {
+          nameInp.value = '';
+        }
+        updateVisitorServersPreview();
+
+        if (isFirst) {
+          handlePrimaryUrlThumbnail(val);
+        }
+      });
+
+      nameInp.addEventListener('input', () => {
+        nameInp.dataset.manualEdit = nameInp.value.trim() ? '1' : '';
+        updateVisitorServersPreview();
+      });
+
+      list.appendChild(row);
+    }
+
+    async function handlePrimaryUrlThumbnail(val) {
+      const status = document.getElementById('add-thumb-status');
+      const img = document.getElementById('add-thumb-preview-img');
+      const customVal = document.getElementById('add-ep-custom-thumb').value.trim();
+
+      if (!val) {
+        if (!customVal && !localFrameVideoEl) {
+          currentPreviewThumbnail = '';
+          img.src = generateAnimePosterSvg('Previzualizare Cadru', null);
+          status.textContent = 'Se extrage automat din link';
+        }
+        return;
+      }
+
+      if (customVal || localFrameVideoEl) return;
+
+      const token = ++thumbResolveToken;
+      status.textContent = 'Se extrage cadrul din videoclip...';
+      const extracted = await resolveAutoThumbnail(val);
+      if (token !== thumbResolveToken) return;
+
+      if (extracted) {
+        currentPreviewThumbnail = extracted;
+        img.onerror = () => handleThumbImgError(img, generateAnimePosterSvg('Cadru Video', null), extracted);
+        img.src = extracted;
+        status.textContent = '✓ Cadru extras automat!';
+      } else {
+        currentPreviewThumbnail = '';
+        img.src = generateAnimePosterSvg('Cadru Video', null);
+        status.textContent = 'Folosește butonul 📸 pentru cadru din PC';
       }
     }
 
@@ -1913,7 +2121,8 @@
         img.src = trimmed;
         status.textContent = '✓ Poză personalizată aplicată';
       } else {
-        handleEpisodeUrlInput(document.getElementById('add-ep-url').value);
+        const firstUrl = document.querySelector('#add-servers-list .srv-url-inp');
+        handlePrimaryUrlThumbnail(firstUrl ? firstUrl.value.trim() : '');
       }
     }
 
@@ -1921,10 +2130,7 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      if (localFrameVideoEl && localFrameVideoEl.src) {
-        URL.revokeObjectURL(localFrameVideoEl.src);
-      }
-
+      if (localFrameVideoEl && localFrameVideoEl.src) URL.revokeObjectURL(localFrameVideoEl.src);
       const objUrl = URL.createObjectURL(file);
       const vid = document.createElement('video');
       vid.muted = true;
@@ -1938,12 +2144,11 @@
       vid.onloadedmetadata = () => {
         const dur = isFinite(vid.duration) && vid.duration > 0 ? Math.floor(vid.duration) : 60;
         const slider = document.getElementById('local-frame-slider');
-        const scrubberBox = document.getElementById('local-frame-scrubber-box');
         slider.min = 0;
         slider.max = dur;
         const initialSec = Math.min(5, Math.max(1, Math.floor(dur * 0.1)));
         slider.value = initialSec;
-        scrubberBox.classList.remove('hidden');
+        document.getElementById('local-frame-scrubber-box').classList.remove('hidden');
         scrubLocalVideoFrame(initialSec);
       };
 
@@ -1952,8 +2157,7 @@
           const canvas = document.createElement('canvas');
           canvas.width = 640;
           canvas.height = 360;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+          canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
           const jpegData = canvas.toDataURL('image/jpeg', 0.82);
           currentPreviewThumbnail = jpegData;
           document.getElementById('add-thumb-preview-img').src = jpegData;
@@ -1971,29 +2175,20 @@
       const mins = String(Math.floor(sec / 60)).padStart(2, '0');
       const secs = String(sec % 60).padStart(2, '0');
       document.getElementById('local-frame-time-label').textContent = `${mins}:${secs}`;
-      if (localFrameVideoEl) {
-        localFrameVideoEl.currentTime = sec;
-      }
+      if (localFrameVideoEl) localFrameVideoEl.currentTime = sec;
     }
 
     function setAddEpisodeMode(mode) {
       addEpisodeMode = mode;
-      const singleBox = document.getElementById('single-ep-fields');
-      const bulkBox = document.getElementById('bulk-ep-fields');
-      const btnSingle = document.getElementById('add-mode-single');
-      const btnBulk = document.getElementById('add-mode-bulk');
-
-      if (mode === 'single') {
-        singleBox.classList.remove('hidden');
-        bulkBox.classList.add('hidden');
-        btnSingle.className = 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer';
-        btnBulk.className = 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
-      } else {
-        singleBox.classList.add('hidden');
-        bulkBox.classList.remove('hidden');
-        btnBulk.className = 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer';
-        btnSingle.className = 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
-      }
+      const isSingle = mode === 'single';
+      document.getElementById('single-ep-fields').classList.toggle('hidden', !isSingle);
+      document.getElementById('bulk-ep-fields').classList.toggle('hidden', isSingle);
+      document.getElementById('add-mode-single').className = isSingle
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
+      document.getElementById('add-mode-bulk').className = !isSingle
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
     }
 
     function populateAddSeriesSelect() {
@@ -2017,8 +2212,7 @@
     }
 
     function toggleAddSeriesInputs() {
-      const dest = document.getElementById('add-series-destination').value;
-      const isNew = dest === 'new';
+      const isNew = document.getElementById('add-series-destination').value === 'new';
       document.getElementById('add-existing-series-box').classList.toggle('hidden', isNew);
       document.getElementById('add-new-series-box').classList.toggle('hidden', !isNew);
       document.getElementById('add-new-series-poster-box').classList.toggle('hidden', !isNew);
@@ -2040,44 +2234,6 @@
       document.getElementById('add-ep-number').value = nextNum;
       document.getElementById('add-ep-title').value = `Episodul ${nextNum}`;
       document.getElementById('bulk-start-ep').value = nextNum;
-    }
-
-    async function handleEpisodeUrlInput(val) {
-      const badge = document.getElementById('add-url-detected');
-      const status = document.getElementById('add-thumb-status');
-      const img = document.getElementById('add-thumb-preview-img');
-      const customVal = document.getElementById('add-ep-custom-thumb').value.trim();
-
-      if (!val.trim()) {
-        badge.textContent = '';
-        if (!customVal && !localFrameVideoEl) {
-          currentPreviewThumbnail = '';
-          img.src = generateAnimePosterSvg('Previzualizare Cadru', null);
-          status.textContent = 'Se extrage automat din link';
-        }
-        return;
-      }
-
-      const info = resolveStreamSource(val);
-      badge.textContent = `✓ ${info.label}`;
-
-      if (customVal || localFrameVideoEl) return;
-
-      const token = ++thumbResolveToken;
-      status.textContent = 'Se extrage cadrul din videoclip...';
-      const extracted = await resolveAutoThumbnail(val);
-      if (token !== thumbResolveToken) return;
-
-      if (extracted) {
-        currentPreviewThumbnail = extracted;
-        img.onerror = () => handleThumbImgError(img, generateAnimePosterSvg('Cadru Video', null), extracted);
-        img.src = extracted;
-        status.textContent = '✓ Cadru extras automat!';
-      } else {
-        currentPreviewThumbnail = '';
-        img.src = generateAnimePosterSvg('Cadru Video', null);
-        status.textContent = 'Folosește butonul 📸 pentru cadru din PC';
-      }
     }
 
     async function submitAddEpisode(e) {
@@ -2111,16 +2267,34 @@
         const epNum = parseInt(document.getElementById('add-ep-number').value, 10) || 1;
         const epQuality = document.getElementById('add-ep-quality').value || '1080p';
         const epTitle = document.getElementById('add-ep-title').value.trim() || `Episodul ${epNum}`;
-        const epUrl = document.getElementById('add-ep-url').value.trim();
 
-        if (!epUrl) {
-          toast('Introdu link-ul episodului.', 'error');
+        const rows = Array.from(document.querySelectorAll('#add-servers-list .server-input-row'));
+        const collectedServers = [];
+        rows.forEach(r => {
+          const u = r.querySelector('.srv-url-inp').value.trim();
+          const n = r.querySelector('.srv-name-inp').value.trim();
+          if (isValidStreamUrl(u)) {
+            collectedServers.push({
+              name: n || detectPlatformName(u),
+              url: u
+            });
+          }
+        });
+
+        if (collectedServers.length === 0) {
+          toast('Introdu cel puțin un link video valid (https://...).', 'error');
           return;
         }
 
         let thumbToSave = currentPreviewThumbnail;
         if (!thumbToSave) {
-          thumbToSave = await resolveAutoThumbnail(epUrl);
+          for (const srv of collectedServers) {
+            const foundThumb = await resolveAutoThumbnail(srv.url);
+            if (foundThumb) {
+              thumbToSave = foundThumb;
+              break;
+            }
+          }
         }
 
         if (thumbToSave && (!targetSeries.posterUrl || targetSeries.posterUrl.includes('/services/img/'))) {
@@ -2131,7 +2305,8 @@
           id: 'ep-' + Date.now(),
           epNumber: epNum,
           title: epTitle,
-          url: epUrl,
+          url: collectedServers[0].url,
+          servers: collectedServers,
           thumbnailUrl: thumbToSave || '',
           quality: epQuality,
           addedAt: 'Acum',
@@ -2142,10 +2317,10 @@
         const lines = document.getElementById('bulk-urls-textarea').value
           .split('\n')
           .map(l => l.trim())
-          .filter(Boolean);
+          .filter(isValidStreamUrl);
 
         if (lines.length === 0) {
-          toast('Adaugă cel puțin un link.', 'error');
+          toast('Adaugă cel puțin un link valid.', 'error');
           return;
         }
 
@@ -2161,6 +2336,7 @@
             epNumber: num,
             title: `Episodul ${num}`,
             url: lineUrl,
+            servers: [{ name: detectPlatformName(lineUrl), url: lineUrl }],
             thumbnailUrl: autoThumb || '',
             quality: '1080p',
             addedAt: 'Acum',
@@ -2170,32 +2346,24 @@
       }
 
       targetSeries.episodes.sort((a, b) => a.epNumber - b.epNumber);
+      saveStateToStorage(true);
       closeAddEpisodeModal();
       e.target.reset();
-      document.getElementById('add-url-detected').textContent = '';
 
       navigateTo('home');
-      await persistChangesToGitHubSource(true);
+      toast('Episod publicat cu serverele selectate!', 'success');
     }
 
     // -------------------------------------------------------------------------
-    // 11. 👑 PANOU FONDATOR & GITHUB DIRECT SYNC
+    // 12. 👑 PANOU FONDATOR & EXTRA SERVER MODAL
     // -------------------------------------------------------------------------
-    function handleGitHubStatusClick() {
-      if (canOpenFounderPanel()) {
-        openFounderModal('github');
-      }
-    }
-
     function openFounderModal(tab = 'users') {
       if (!canOpenFounderPanel()) {
         toast('Acces interzis.', 'error');
         return;
       }
 
-      const pwdBox = document.getElementById('founder-password-section');
-      pwdBox.classList.toggle('hidden', !isFounder());
-
+      document.getElementById('founder-password-section').classList.toggle('hidden', !isFounder());
       setFounderTab(tab);
       const m = document.getElementById('founder-modal');
       m.classList.remove('hidden');
@@ -2210,65 +2378,26 @@
 
     function setFounderTab(tab) {
       ['users', 'content', 'github'].forEach(key => {
-        const panel = document.getElementById(`founder-panel-${key}`);
-        const btn = document.getElementById(`founder-tab-${key}`);
         const active = key === tab;
-        panel.classList.toggle('hidden', !active);
-        btn.className = active
+        document.getElementById(`founder-panel-${key}`).classList.toggle('hidden', !active);
+        document.getElementById(`founder-tab-${key}`).className = active
           ? 'py-2 rounded-xl text-xs font-extrabold bg-echo-gold text-echo-bg transition cursor-pointer'
           : 'py-2 rounded-xl text-xs font-bold text-echo-lavenderLight hover:text-white transition cursor-pointer';
       });
 
       if (tab === 'users') renderFounderUsers();
       if (tab === 'content') renderFounderContent();
-      if (tab === 'github') updateGitHubTabUI();
-    }
-
-    function updateGitHubTabUI() {
-      const connected = Boolean(window.GitHubSourceSync && window.GitHubSourceSync.isConnected());
-      const banner = document.getElementById('gh-connected-banner');
-      const setupBox = document.getElementById('gh-setup-box');
-      const repoLabel = document.getElementById('gh-active-repo-label');
-      if (banner) banner.classList.toggle('hidden', !connected);
-      if (setupBox) setupBox.classList.toggle('hidden', connected);
-      if (connected && repoLabel) {
-        const cfg = window.GitHubSourceSync.getConfig();
-        repoLabel.textContent = `🟢 Conectat la ${cfg.owner}/${cfg.repo} — Scrie direct în index.html!`;
+      if (tab === 'github') {
+        const cfg = getGithubConfig();
+        const badge = document.getElementById('gh-panel-badge');
+        if (cfg.token) {
+          badge.textContent = '🟢 Conectat';
+          badge.className = 'px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold';
+        }
       }
     }
 
-    async function connectGitHubSourceSync() {
-      if (!canOpenFounderPanel()) return;
-      const owner = document.getElementById('gh-owner-input').value.trim();
-      const repo = document.getElementById('gh-repo-input').value.trim();
-      const token = document.getElementById('gh-token-input').value.trim();
-
-      if (!owner || !repo || !token) {
-        toast('Completează Utilizatorul GitHub, Repository-ul și Token-ul.', 'error');
-        return;
-      }
-
-      window.GitHubSourceSync.saveConfig(owner, repo, token);
-      updateGitHubTabUI();
-      renderNavbar();
-
-      const ok = await persistChangesToGitHubSource(true);
-      if (!ok) {
-        window.GitHubSourceSync.clearConfig();
-        updateGitHubTabUI();
-        renderNavbar();
-      }
-    }
-
-    function disconnectGitHubSync() {
-      if (!canOpenFounderPanel()) return;
-      if (window.GitHubSourceSync) window.GitHubSourceSync.clearConfig();
-      updateGitHubTabUI();
-      renderNavbar();
-      toast('Token-ul GitHub a fost deconectat.', 'info');
-    }
-
-    async function submitFounderPasswordChange(e) {
+    function submitFounderPasswordChange(e) {
       e.preventDefault();
       if (!isFounder()) return;
       const newPass = document.getElementById('founder-new-pass').value;
@@ -2277,9 +2406,9 @@
       const founder = state.users.find(u => u.isSupreme === true || u.role === ROLE.FOUNDER);
       if (founder) {
         founder.password = newPass;
+        saveStateToStorage(true);
         e.target.reset();
         toast('Parola Fondatorului a fost schimbată!', 'success');
-        await persistChangesToGitHubSource(false);
       }
     }
 
@@ -2289,18 +2418,14 @@
 
       state.users.forEach(u => {
         const supreme = u.isSupreme === true || u.role === ROLE.FOUNDER;
-        const canEditRole =
-          !supreme &&
-          (isFounder() || (isAdmin() && (u.role === ROLE.MODERATOR || u.role === ROLE.MEMBER)));
+        const canEditRole = !supreme && (isFounder() || (isAdmin() && (u.role === ROLE.MODERATOR || u.role === ROLE.MEMBER)));
         const canBan = canBanUser(u);
 
         let roleSelector = '';
         if (supreme) {
           roleSelector = `<span class="px-2.5 py-1 rounded-lg bg-echo-gold/15 border border-echo-gold/40 text-[11px] font-extrabold text-echo-gold">🔒 Autoritate Supremă</span>`;
         } else if (canEditRole) {
-          const adminOpt = isFounder()
-            ? `<option value="${ROLE.ADMIN}" ${u.role === ROLE.ADMIN ? 'selected' : ''}>🛡️ Admin</option>`
-            : '';
+          const adminOpt = isFounder() ? `<option value="${ROLE.ADMIN}" ${u.role === ROLE.ADMIN ? 'selected' : ''}>🛡️ Admin</option>` : '';
           roleSelector = `
             <select onchange="updateUserRole('${u.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-echo-surface border border-echo-border text-xs font-bold text-white focus:outline-none focus:border-echo-gold cursor-pointer">
               ${adminOpt}
@@ -2311,13 +2436,7 @@
         }
 
         const banButton = canBan
-          ? `<button type="button" onclick="toggleBan('${u.id}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
-              u.banned
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                : 'bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-400/40'
-            } cursor-pointer">
-              ${u.banned ? 'Scoate Ban' : 'Ban Chat'}
-            </button>`
+          ? `<button type="button" onclick="toggleBan('${u.id}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${u.banned ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-400/40'} cursor-pointer">${u.banned ? 'Scoate Ban' : 'Ban Chat'}</button>`
           : '';
 
         const row = document.createElement('div');
@@ -2328,53 +2447,32 @@
             ${roleBadge(u.role, supreme)}
             ${u.banned ? `<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[10px] font-extrabold">BANAT</span>` : ''}
           </div>
-          <div class="flex items-center gap-2">
-            ${roleSelector}
-            ${banButton}
-          </div>
+          <div class="flex items-center gap-2">${roleSelector}${banButton}</div>
         `;
         box.appendChild(row);
       });
     }
 
-    async function updateUserRole(uid, newRole) {
+    function updateUserRole(uid, newRole) {
       if (!canOpenFounderPanel()) return;
       const target = state.users.find(u => u.id === uid);
-      if (!target) return;
-
-      if (target.isSupreme || target.role === ROLE.FOUNDER) {
-        toast('Fondatorul Suprem nu poate fi modificat!', 'error');
-        return;
-      }
-
-      if (newRole === ROLE.ADMIN && !isFounder()) {
-        toast('Doar Fondatorul Suprem poate numi Admini!', 'error');
-        return;
-      }
-
-      if (!isFounder() && target.role === ROLE.ADMIN) {
-        toast('Nu poți modifica un alt Admin!', 'error');
-        return;
-      }
-
+      if (!target || target.isSupreme || target.role === ROLE.FOUNDER) return;
+      if (newRole === ROLE.ADMIN && !isFounder()) return;
       target.role = newRole;
+      saveStateToStorage(true);
       renderFounderUsers();
       renderAll();
       toast(`Grad actualizat pentru ${target.username}.`, 'success');
-      await persistChangesToGitHubSource(false);
     }
 
-    async function toggleBan(uid) {
+    function toggleBan(uid) {
       const target = state.users.find(u => u.id === uid);
       if (!target || !canBanUser(target)) return;
-
       target.banned = !target.banned;
+      saveStateToStorage(true);
       renderChat();
-      if (!document.getElementById('founder-modal').classList.contains('hidden')) {
-        renderFounderUsers();
-      }
+      if (!document.getElementById('founder-modal').classList.contains('hidden')) renderFounderUsers();
       toast(target.banned ? `${target.username} a primit Ban pe chat.` : `Ban ridicat pentru ${target.username}.`, 'info');
-      await persistChangesToGitHubSource(false);
     }
 
     function renderFounderContent() {
@@ -2387,14 +2485,32 @@
       }
 
       state.series.forEach(s => {
-        const epsHtml = (s.episodes || []).map(ep => `
-          <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-echo-surface border border-echo-border/70">
-            <span class="text-xs font-bold text-white truncate">EP ${ep.epNumber} — ${escapeHtml(ep.title)}</span>
-            <button type="button" onclick="removeEpisode('${s.id}', '${ep.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 text-red-300 text-[11px] font-extrabold cursor-pointer">
-              Șterge
-            </button>
-          </div>
-        `).join('');
+        const epsHtml = (s.episodes || []).map(ep => {
+          normalizeEpisodeServers(ep);
+          const srvChips = ep.servers.map((srv, idx) => `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-echo-bg border border-echo-border text-[10px] font-bold text-echo-lavenderLight">
+              ${escapeHtml(srv.name)}
+              ${ep.servers.length > 1 ? `<button type="button" onclick="removeServerFromEpisode('${s.id}', '${ep.id}', ${idx})" class="text-red-400 hover:text-red-200 ml-0.5 cursor-pointer">✕</button>` : ''}
+            </span>
+          `).join('');
+
+          return `
+            <div class="p-2.5 rounded-lg bg-echo-surface border border-echo-border/70 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white truncate">EP ${ep.epNumber} — ${escapeHtml(ep.title)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="openExtraServerModal('${s.id}', '${ep.id}')" class="px-2 py-1 rounded bg-echo-gold/20 hover:bg-echo-gold/30 text-echo-gold border border-echo-gold/40 text-[11px] font-extrabold cursor-pointer">
+                    + Server
+                  </button>
+                  <button type="button" onclick="removeEpisode('${s.id}', '${ep.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 text-red-300 text-[11px] font-extrabold cursor-pointer">
+                    Șterge
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${srvChips}</div>
+            </div>
+          `;
+        }).join('');
 
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl bg-echo-bg border border-echo-border space-y-2.5';
@@ -2405,69 +2521,126 @@
               Șterge Seria
             </button>
           </div>
-          <div class="space-y-1.5">${epsHtml}</div>
+          <div class="space-y-2">${epsHtml}</div>
         `;
         box.appendChild(card);
       });
     }
 
-    async function removeEpisode(sid, eid) {
+    function openExtraServerModal(seriesId, epId) {
+      const s = state.series.find(item => item.id === seriesId);
+      const ep = s ? s.episodes.find(e => e.id === epId) : null;
+      if (!s || !ep) return;
+
+      document.getElementById('extra-server-series-id').value = seriesId;
+      document.getElementById('extra-server-ep-id').value = epId;
+      document.getElementById('extra-server-modal-title').textContent = `+ Server nou pentru ${s.title} — EP ${ep.epNumber}`;
+      document.getElementById('extra-server-url').value = '';
+      document.getElementById('extra-server-name').value = '';
+
+      const m = document.getElementById('add-extra-server-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeExtraServerModal() {
+      const m = document.getElementById('add-extra-server-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function autoFillExtraServerName(val) {
+      const nameInp = document.getElementById('extra-server-name');
+      if (val.trim()) nameInp.value = detectPlatformName(val.trim());
+    }
+
+    function submitExtraServer(e) {
+      e.preventDefault();
+      const sid = document.getElementById('extra-server-series-id').value;
+      const eid = document.getElementById('extra-server-ep-id').value;
+      const url = document.getElementById('extra-server-url').value.trim();
+      const name = document.getElementById('extra-server-name').value.trim() || detectPlatformName(url);
+
+      const s = state.series.find(item => item.id === sid);
+      const ep = s ? s.episodes.find(item => item.id === eid) : null;
+      if (!ep || !isValidStreamUrl(url)) return;
+
+      normalizeEpisodeServers(ep);
+      ep.servers.push({ name, url });
+
+      saveStateToStorage(true);
+      closeExtraServerModal();
+      renderFounderContent();
+      renderAll();
+      toast(`Serverul «${name}» a fost adăugat!`, 'success');
+    }
+
+    function removeServerFromEpisode(sid, eid, srvIdx) {
+      const s = state.series.find(item => item.id === sid);
+      const ep = s ? s.episodes.find(item => item.id === eid) : null;
+      if (!ep || ep.servers.length <= 1) return;
+      ep.servers.splice(srvIdx, 1);
+      ep.url = ep.servers[0].url;
+      saveStateToStorage(true);
+      renderFounderContent();
+      renderAll();
+      toast('Server eliminat.', 'info');
+    }
+
+    function removeEpisode(sid, eid) {
       if (!canOpenFounderPanel()) return;
       const s = state.series.find(item => item.id === sid);
       if (!s) return;
       s.episodes = s.episodes.filter(e => e.id !== eid);
-      if (s.episodes.length === 0) {
-        state.series = state.series.filter(item => item.id !== sid);
-      }
+      if (s.episodes.length === 0) state.series = state.series.filter(item => item.id !== sid);
+      saveStateToStorage(true);
       renderFounderContent();
       renderAll();
-      await persistChangesToGitHubSource(true);
+      toast('Episod șters.', 'info');
     }
 
-    async function removeSeries(sid) {
+    function removeSeries(sid) {
       if (!canOpenFounderPanel()) return;
       state.series = state.series.filter(item => item.id !== sid);
+      saveStateToStorage(true);
       renderFounderContent();
       renderAll();
-      await persistChangesToGitHubSource(true);
+      toast('Serie ștearsă.', 'info');
     }
 
     // -------------------------------------------------------------------------
-    // 12. NAVBAR RENDERING & HELPERS
+    // 13. NAVBAR & HELPERS
     // -------------------------------------------------------------------------
     function renderNavbar() {
       const addEpBtn = document.getElementById('nav-btn-add-ep');
+      const ghBtn = document.getElementById('nav-btn-github-sync');
       const founderBtn = document.getElementById('nav-btn-founder-panel');
-      const ghBtn = document.getElementById('nav-btn-github-status');
-      const ghDot = document.getElementById('gh-status-dot');
-      const ghLabel = document.getElementById('gh-status-label');
       const authSlot = document.getElementById('navbar-auth-slot');
 
       addEpBtn.classList.toggle('hidden', !canAddEpisodes());
       addEpBtn.classList.toggle('inline-flex', canAddEpisodes());
 
-      founderBtn.classList.toggle('hidden', !canOpenFounderPanel());
-      founderBtn.classList.toggle('inline-flex', canOpenFounderPanel());
-
       ghBtn.classList.toggle('hidden', !canOpenFounderPanel());
       ghBtn.classList.toggle('inline-flex', canOpenFounderPanel());
 
-      const ghConnected = Boolean(window.GitHubSourceSync && window.GitHubSourceSync.isConnected());
-      if (ghDot && ghLabel) {
-        ghDot.className = ghConnected
-          ? 'w-2 h-2 rounded-full bg-emerald-400 live-dot'
-          : 'w-2 h-2 rounded-full bg-amber-400';
-        ghLabel.textContent = ghConnected ? 'GitHub Live' : 'Conectează GitHub';
+      founderBtn.classList.toggle('hidden', !canOpenFounderPanel());
+      founderBtn.classList.toggle('inline-flex', canOpenFounderPanel());
+
+      const cfg = getGithubConfig();
+      const dot = document.getElementById('github-status-dot');
+      const txt = document.getElementById('github-status-text');
+      if (cfg.token) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = '🟢 GitHub Live';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = '⚡ Conectează GitHub';
       }
 
       const u = getUser();
       if (!u) {
         authSlot.innerHTML = `
-          <button
-            type="button"
-            onclick="openAuthModal('login')"
-            class="px-3.5 py-2 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-xs font-extrabold text-white transition cursor-pointer shrink-0"
-          >
+          <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-echo-surface hover:bg-echo-card border border-echo-border text-xs font-extrabold text-white transition cursor-pointer shrink-0">
             Conectare / Cont
           </button>
         `;
@@ -2478,11 +2651,7 @@
               <span class="text-xs font-extrabold text-white max-w-[90px] truncate">${escapeHtml(u.username)}</span>
               ${roleBadge(u.role, u.isSupreme)}
             </div>
-            <button
-              type="button"
-              onclick="logout()"
-              class="px-2 py-1 rounded-lg bg-echo-card hover:bg-red-500/30 text-[11px] font-bold text-echo-lavenderLight hover:text-red-200 transition cursor-pointer"
-            >
+            <button type="button" onclick="logout()" class="px-2 py-1 rounded-lg bg-echo-card hover:bg-red-500/30 text-[11px] font-bold text-echo-lavenderLight hover:text-red-200 transition cursor-pointer">
               Ieși
             </button>
           </div>
@@ -2518,7 +2687,7 @@
       el.className = `pointer-events-auto rounded-xl border ${style} px-3.5 py-2.5 shadow-xl text-xs font-bold flex items-center justify-between gap-2`;
       el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>`;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 4200);
+      setTimeout(() => el.remove(), 4000);
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
